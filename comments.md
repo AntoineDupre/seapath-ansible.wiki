@@ -27,7 +27,8 @@ repos:
 
 ```
 
-
+ansible-lint --fix 
+fix a lot of syntax issue
 ### 
 
 
