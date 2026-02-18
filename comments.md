@@ -1,5 +1,25 @@
 # ansible-lint
 
+ansible-lint is already setup in the project. It runs through the ci and check that ansible playbooks, roles, inventories, follows [ansible standards](https://docs.ansible.com/projects/lint/)
+
+Some specific checks has been disable. Here is an analyse of the cost and changes to be done to be ansible standards complient.
+
+## Workflow proposal: Using `pre-commit` for Lint enforcement
+`pre-commit` is a tool executed before each commit on user computer. It can automatically runs linters (`ansible-lint`, `yamllint`) before code is committed. Instead of discovering issues only after pushing changes or opening a pull request, linter checks are perform on user machine and provide immediate feedback locally. This significantly reduces CI failures caused by minor formatting issues, missing task names, or YAML syntax errors, and shortens the feedback loop.
+ 
+It garantes that all commit respect linter standards.  As a result, pull requests become cleaner and code reviews can focus on logic, architecture, and design rather than formatting corrections.
+
+It also garantes that linter version will be the same between CI and contributors, preventing discrepancies between local environments and CI.
+
+Setup cost: https://docs.ansible.com/projects/lint/configuring/?h=pre#pre-commit-setup
+
+
+
+
+### 
+
+
+
 Seems like due to legacy issue with ceph-ansible, the ansible version used in seapath has been forced to an old version. This old ansible version as forced some of the lint to be contrain to exclude 
 
 
