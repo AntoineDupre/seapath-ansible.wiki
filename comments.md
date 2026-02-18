@@ -49,7 +49,7 @@ find . -type f \( -name "*.yml" -o -name "*.yaml" \) -exec perl -i -pe '
 ```
 ### Condition test name
 Consider the following configuraiton:
-```
+```yml
   - when: network_sriovpool_pool_defined.rc != 0
   block:
     - name: Copy libvirt xml SRIOV network pool file
