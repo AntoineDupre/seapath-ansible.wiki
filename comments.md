@@ -10,8 +10,49 @@ ansible-lint --
 usage of noqa 
 
 
-## unnamed-task 
+```yml
 
+skip_list:
+  - yaml                   # yaml syntax warnings
+  - unnamed-task           # All tasks should be named
+  - role-name              # All role names should match "^[a-z_][a-z0-9_]*$"
+  - risky-file-permissions # All file creation must specify permissions
+  - fqcn-builtins          # Can't use buildins module without precising the full name with the "ansible.builtin." prefix
+
+warn_list:
+  - no-handler             # "when: result.changed" should trigger a handler instead
+  - no-changed-when        # Commands should not change things if nothing needs doing
+  - no-relative-paths      # Doesn't need a relative path in role
+
+### Why skip these warnings :
+#
+# - yaml errors are mostly "line >80 chars" and comment formatting. A yaml auto
+# formatter could be run on the repository and would correct some problems.
+# Reducing the length size requires a lot of reformatting work and isn't a big
+# deal for now.
+#
+# - unnamed-task are all debugging task and thus not so important to name.
+#
+# - role-name doesn't seem too important to us.
+#
+# - risky-file-permissions concern a global cyber-security question : Specifying
+# permissions on files must be done on the overall SEAPATH project in order to
+# be effective. This is a much bigger task.
+#
+# - no-handler, no-changed-when and no-relative-paths should not be skipped. The
+# raised warnings should be corrected as soon as possible for these three rules to
+# run on the CI.
+#
+# load-failure is needed because we use roles in the playbook directory and in
+# the roles directory. This should be fixed by using roles globally.
+```
+
+
+
+
+
+## unnamed-task 
+[Rules for naming](https://docs.ansible.com/projects/lint/rules/name/)
 disabled reason: "unnamed-task are all debugging task and thus not so important to name."
 Disabling error checking base on current repository status does not seems to be relevant. Even if unamed tasks are only debug tasks, nothing guarantee future changes will not introduce unamed tasks for production related feature.
 The linter is suppose to offer this check, and it seems relevent to explicitely disable linter check in yml files than disable this check for the entire repo.
@@ -48,7 +89,7 @@ find . -type f \( -name "*.yml" -o -name "*.yaml" \) -exec perl -i -pe '
 
 ```
 ### Condition test name
-Consider the following configuraiton:
+Consider the following configuration:
 ```yml
   - when: network_sriovpool_pool_defined.rc != 0
   block:
@@ -57,20 +98,69 @@ Consider the following configuraiton:
           src: sriov_network_pool.xml.j2
           dest: /tmp/sriov_network_pool.xml
 ```
-Test condition Tasks has to be named, even if they contained named sub tasks. Otherwise they appear like
+This is an example of a nested Ansible structure from the code base. Some actions need to be performed only when specific conditions or configurations are defined.
+
+According to Ansible best practices, every task must have a name. Task names clearly describe what is being configured, make playbook execution easier to understand, and produce meaningful output logs. It is not enough to simply perform a conditional test, the task must also be named so that the execution output explicitly reflects what Ansible is doing.
+
+Clear task names are especially important when tasks are skipped due to inventory configuration or when a condition triggers a block of configuration tasks. When a task is conditional, its name should explicitly describe the intended state. It is recommended to use verbs such as:
+* `Ensure`
+* `Verify`
+* `Create`
+* `Install`
+* `Configure`
+* `is present`
+* `is defined`
+* `exists`
+
+For example:
+
+
+```
+Ensure that Hubert Farnsworth is alive and shock him if health check is defined
+```
+Clear and descriptive task names ensure that the output accurately reflects when a condition has triggered a set of subtasks, avoids confusing logs, and makes it obvious what has been skipped and why.
+
+No name outputs:
 ```
 TASK [????] *****************************************
 TASK [Copy libvirt xml SRIOV network pool file]******
 ```
-It's important to give a name to this conditional task, to create clear blocs in ansible outputs, especially if the condition in not satiffied, an output will be clearly dispay that this part of the configuration as been skipped.
+```
+TASK [????] *****************************************
+skipping: [myhost]
+```
+
+Correctly named outputs
+```
+TASK TASK [Ensure SRIOV network pool exists]  *******
+TASK [Copy libvirt xml SRIOV network pool file]******
+```
 ```
 TASK [Ensure SRIOV network pool exists] *******************
 skipping: [myhost]
 ```
-Those tasks can be named explicitely to represent trigger condition like: 
-```
-Ensure that Hubert Farnsworth is alive and shock him if health check is defined
-```
+
+
+#### Fix it
+No magical solution, need to manualy add relevent names.
+
+
+[playbooks/seapath_setup_network.yaml](https://github.com/seapath/ansible/blob/5ddd881eef7df4e3f72b068c3fcaf8de0cdc37b3/playbooks/seapath_setup_network.yaml#L88)
+
+
+### import role
+playbooks/replace_machine_shrink_mon.yaml
+
+* [playbooks/replace_machine_shrink_mon.yaml](https://github.com/seapath/ansible/blob/5ddd881eef7df4e3f72b068c3fcaf8de0cdc37b3/playbooks/replace_machine_shrink_mon.yaml#L67)
+* [playbooks/replace_machine_shrink_mon.yaml](https://github.com/seapath/ansible/blob/5ddd881eef7df4e3f72b068c3fcaf8de0cdc37b3/playbooks/replace_machine_shrink_mon.yaml#L70)
+* [playbooks/replace_machine_shrink_osd.yaml](https://github.com/seapath/ansible/blob/5ddd881eef7df4e3f72b068c3fcaf8de0cdc37b3/playbooks/replace_machine_shrink_osd.yaml#L60)
+* [playbooks/replace_machine_shrink_osd.yaml](https://github.com/seapath/ansible/blob/5ddd881eef7df4e3f72b068c3fcaf8de0cdc37b3/playbooks/replace_machine_shrink_osd.yaml#L63)
+* [text](url)
+* [text](url)
+
+
+### include_vars
+[playbooks/test_run_cukinia.yaml](https://github.com/seapath/ansible/blob/5ddd881eef7df4e3f72b068c3fcaf8de0cdc37b3/playbooks/test_run_cukinia.yaml#L16)
 
 
 
