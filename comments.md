@@ -41,7 +41,7 @@ find . -type f \( -name "*.yml" -o -name "*.yaml" \) -exec perl -i -pe '
   if (/^(\s*)-\s*include_tasks:\s*(.+?)(\s*(#.*)?)\s*$/) {
     my ($ind, $task, $trail) = ($1, $2, $3 // "");
     $task  =~ s/\s+$//;          # trim fin
-    $trail =~ s/\s+$//;          # trim fin (commentaire éventuel)
+    $trail =~ s/\s+$//;          # trim fin 
     $_ = "${ind}- name: Include $task\n${ind}  include_tasks: $task$trail\n";
   }
 ' {} +
