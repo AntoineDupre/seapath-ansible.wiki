@@ -13,6 +13,8 @@ It also garantes that linter version will be the same between CI and contributor
 
 Setup cost: https://docs.ansible.com/projects/lint/configuring/?h=pre#pre-commit-setup
 
+
+`.pre-commit-config.yaml`
 ```
 ---
 repos:
