@@ -184,7 +184,8 @@ playbooks/replace_machine_shrink_mon.yaml
 
 
 
-
+## file permissions
+utilisation de `umask` par defaut. Difficile.
 
 
 
