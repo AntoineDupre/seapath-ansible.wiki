@@ -1,5 +1,4 @@
-## ansible-lint
-
+# ansible-lint
 
 Seems like due to legacy issue with ceph-ansible, the ansible version used in seapath has been forced to an old version. This old ansible version as forced some of the lint to be contrain to exclude 
 
@@ -28,12 +27,49 @@ find . -type f \( -name "*.yml" -o -name "*.yaml" \) -exec sed -i -E 's/^([[:spa
 
 
 Howerver, it appears that there in the project other case where tasks are missing name:
-`include_tasks`
+### `include_tasks`
+It's recommended to give a name to `include_tasks`, it brings:
+- better clue on include failures
+- improve roles and playbook generated documentation
+- better readability in expansible and CI outputs.
+
+`include_tasks` has to been seen of a high level task. As we give in playbook a name when calling a role, it's better to also give a name when calling a sub tasks.
+
+can be fixed by adding generic name like: `name: Include mytask.yml`
+```bash
+find . -type f \( -name "*.yml" -o -name "*.yaml" \) -exec perl -i -pe '
+  if (/^(\s*)-\s*include_tasks:\s*(.+?)(\s*(#.*)?)\s*$/) {
+    my ($ind, $task, $trail) = ($1, $2, $3 // "");
+    $task  =~ s/\s+$//;          # trim fin
+    $trail =~ s/\s+$//;          # trim fin (commentaire éventuel)
+    $_ = "${ind}- name: Include $task\n${ind}  include_tasks: $task$trail\n";
+  }
+' {} +
+
+```
+### Condition test name
+Consider the following configuraiton:
+```
+  - when: network_sriovpool_pool_defined.rc != 0
+  block:
+    - name: Copy libvirt xml SRIOV network pool file
+      template:
+          src: sriov_network_pool.xml.j2
+          dest: /tmp/sriov_network_pool.xml
+```
+Test condition Tasks has to be named, even if they contained named sub tasks. Otherwise they appear like
+```
+TASK [????] *****************************************
+TASK [Copy libvirt xml SRIOV network pool file]******
+```
+It's important to give a name to this conditional task, to create clear blocs in ansible outputs, especially if the condition in not satiffied, an output will be clearly dispay that this part of the configuration as been skipped.
+```
+TASK [Ensure SRIOV network pool exists] *******************
+skipping: [myhost]
+```
 
 
-does not seems to be a good reason to disable it for the entire project.
-Currently it means that for all new developpement, nothing check that task are named. The fact that all the unamed task are debug tasks does not seems a good reason to disable this check for the entire project
-it's recommand to activate this check and either fix errors in debug task, or explicitely disable check with noqa flag
+
 
 
 
