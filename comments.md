@@ -221,3 +221,10 @@ README files refers as playbook exemple to a namespace `seapath_ansible` for rol
 
 
 ## idempotency
+
+
+
+
+## ansible galaxy colleciton
+
+## 
