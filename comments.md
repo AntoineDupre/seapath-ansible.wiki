@@ -67,8 +67,10 @@ It's important to give a name to this conditional task, to create clear blocs in
 TASK [Ensure SRIOV network pool exists] *******************
 skipping: [myhost]
 ```
-
-
+Those tasks can be named explicitely to represent trigger condition like: 
+```
+Ensure that Hubert Farnsworth is alive and shock him if health check is defined
+```
 
 
 
