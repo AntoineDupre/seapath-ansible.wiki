@@ -13,7 +13,17 @@ It also garantes that linter version will be the same between CI and contributor
 
 Setup cost: https://docs.ansible.com/projects/lint/configuring/?h=pre#pre-commit-setup
 
+```
+---
+repos:
+  - repo: https://github.com/ansible/ansible-lint
+    rev: v26.1.1
+    hooks:
+      - id: ansible-lint
+        # additional_dependencies:
+        #   - ansible
 
+```
 
 
 ### 
