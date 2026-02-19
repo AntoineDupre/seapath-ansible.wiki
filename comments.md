@@ -25,8 +25,15 @@ repos:
       - id: ansible-lint
         # additional_dependencies:
         #   - ansible
-
 ```
+
+Main difficulty is that `pre-commit` has to be install on developpers machine to run on local machine before each commit.
+```
+pip install pre-commit
+pre-commit install
+```
+[Precommit documentation](https://pre-commit.com/)
+
 Keep in mind that:
 ```
 If a rule is not automatically check in your code, it's not your rule.
@@ -102,6 +109,13 @@ skip_list:
 * use `"` and `'`
 * refer to string values without quotes: `mode 0751` -> `mode: "0751"`
 * /!\ use keyword `yes/no` instead of `true/false`. This is not compatible with yaml > 1.2. Currently ansible steal deal with both, and convert everything to python `True/False` boolean. Howerver, in some cases, yes/no can be parsed as string, especially when it's from the cli. `true/false` is recommanded (in lowercase, uppercase also can generate strings instead of booleans) to avoid potential issue and keep consistencty
+
+`ansible-lint` provide a way to fix issues automaticaly:
+```
+ansible-lint -c ansible-lint.conf --fix=yaml 
+```
+
+Here is a good exemple where `pre-commit` can be usefull
 
 ## unnamed-task 
 [Rules for naming](https://docs.ansible.com/projects/lint/rules/name/)
