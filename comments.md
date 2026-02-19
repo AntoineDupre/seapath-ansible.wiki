@@ -90,8 +90,18 @@ warn_list:
 ```
 
 
+## yaml
+This rules has been disabled due to 80 character limit.
+Instead of disabling all yaml file, it should target specificaly `yaml[line-length]`
+```
+skip_list:
+  - yaml[line-length]
+```
 
-
+`ansible-lint` provides tools to automaticaly correct yaml syntax. Currently, there is no yaml syntax check and we can see some inconsistency:
+* use `"` and `'`
+* refer to string values without quotes: `mode 0751` -> `mode: "0751"`
+* /!\ use keyword `yes/no` instead of `true/false`. This is not compatible with yaml > 1.2. Currently ansible steal deal with both, and convert everything to python `True/False` boolean. Howerver, in some cases, yes/no can be parsed as string, especially when it's from the cli. `true/false` is recommanded (in lowercase, uppercase also can generate strings instead of booleans) to avoid potential issue and keep consistencty
 
 ## unnamed-task 
 [Rules for naming](https://docs.ansible.com/projects/lint/rules/name/)
