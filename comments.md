@@ -12,6 +12,7 @@ It garantes that all commit respect linter standards.  As a result, pull request
 It also garantes that linter version will be the same between CI and contributors, preventing discrepancies between local environments and CI.
 
 Setup cost: https://docs.ansible.com/projects/lint/configuring/?h=pre#pre-commit-setup
+Easy to setup on project repo, simply refer to official `ansible-lint` repository to get standard configuration.
 
 
 `.pre-commit-config.yaml`
@@ -26,6 +27,14 @@ repos:
         #   - ansible
 
 ```
+Keep in mind that:
+```
+If a rule is not automatically check in your code, it's not your rule.
+```
+
+
+
+
 
 ansible-lint --fix 
 fix a lot of syntax issue
