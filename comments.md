@@ -269,8 +269,16 @@ README files refers as playbook exemple to a namespace `seapath_ansible` for rol
 
 ## idempotency
 
+complicated. 
 
+Move script to ansible roles
 
+Assure to use ansible a state description more than a collection of tasks.
+Exemple: [network_basics](https://github.com/seapath/ansible/blob/main/roles/network_basics/tasks/main.yml)
+Even if it uses only ansible primitive, it's build like `wipe repo -> deploy file`
+
+Idempotency means that if a job is applied twice, the second try is suppose to do nothing. Here, the repo will be wipe again because it already contains the file that we want to deploy.
+correct approche shall be `ensure that only our config file is deploy`
 
 ## ansible galaxy colleciton
 avangage: ci simpler and faster if split
