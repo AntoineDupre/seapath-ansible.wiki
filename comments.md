@@ -267,6 +267,12 @@ currently, roles are directly called from the repo playbook, whitout refering to
 README files refers as playbook exemple to a namespace `seapath_ansible` for roles that does not exist in the project.
 
 
+collection pour eviter les erreurs: role-name[path]
+provoqué par le fait que des roles soient roles/yocto/sirov
+roles:
+  - seapath.<collection>.sriov
+
+
 ## idempotency
 
 complicated. 
