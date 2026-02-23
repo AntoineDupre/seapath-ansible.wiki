@@ -294,3 +294,12 @@ Configure syslog-ng TLS client certificates if needed
 is copy/paste in different os setup. (centos, oracle linux, debian)
 edit pacemaker service.
 shall get their own role.
+
+
+
+
+
+
+
+plan:
+molecule > refactor unit > idempotency.
