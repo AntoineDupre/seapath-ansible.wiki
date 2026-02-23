@@ -267,12 +267,6 @@ currently, roles are directly called from the repo playbook, whitout refering to
 README files refers as playbook exemple to a namespace `seapath_ansible` for roles that does not exist in the project.
 
 
-collection pour eviter les erreurs: role-name[path]
-provoqué par le fait que des roles soient roles/yocto/sirov
-roles:
-  - seapath.<collection>.sriov
-
-
 ## idempotency
 
 complicated. 
@@ -290,3 +284,13 @@ correct approche shall be `ensure that only our config file is deploy`
 avangage: ci simpler and faster if split
 
 ## 
+
+
+
+## role structure:
+some copy paste can be avoided with roles dependancies
+for instance:
+Configure syslog-ng TLS client certificates if needed
+is copy/paste in different os setup. (centos, oracle linux, debian)
+edit pacemaker service.
+shall get their own role.
