@@ -303,3 +303,14 @@ shall get their own role.
 
 plan:
 molecule > refactor unit > idempotency.
+
+
+
+
+
+gererer les dépendances: 
+
+dependencies:
+  - role: seapath.libvirt_client
+
+lorsque un role dépend d'un autre.
