@@ -314,3 +314,16 @@ dependencies:
   - role: seapath.libvirt_client
 
 lorsque un role dépend d'un autre.
+
+
+
+
+
+fetch/flat:
+https://github.com/seapath/ansible/pull/876
+
+
+
+no script approach, state approach, role explicit
+https://github.com/seapath/seapath-ansible/blob/main/roles/backup_restore/tasks/main.yml#L10
+has to be a task, to be sure it's applied well.
