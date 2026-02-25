@@ -327,3 +327,19 @@ https://github.com/seapath/ansible/pull/876
 no script approach, state approach, role explicit
 https://github.com/seapath/seapath-ansible/blob/main/roles/backup_restore/tasks/main.yml#L10
 has to be a task, to be sure it's applied well.
+
+
+
+
+
+) Mettre des tags partout
+
+Ex :
+
+tags: [vim], [logging], [accounts], [grub], [network]
+Ça permet de faire --tags logging ou --skip-tags network.
+
+
+
+
+create.yml is to build images
