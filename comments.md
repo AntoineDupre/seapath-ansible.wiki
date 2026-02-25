@@ -343,3 +343,7 @@ tags: [vim], [logging], [accounts], [grub], [network]
 
 
 create.yml is to build images
+
+
+
+testinfra with pytest: https://medium.com/@george.shuklin/testinfra-pytest-delights-3e0a7d5c84d2
