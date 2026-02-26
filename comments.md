@@ -360,3 +360,28 @@ testinfra with pytest: https://medium.com/@george.shuklin/testinfra-pytest-delig
 
 
 add test for scipt or tools that are deployed here 
+
+
+
+
+ failed_when: false
+changed_when: true
+
+
+
+
+Smoke test	Vérifier que le système démarre et répond
+Test fonctionnel	Vérifier que les fonctionnalités marchent
+Test unitaire	Vérifier une petite unité de logique
+Test d’intégration	Vérifier interactions entre composants
+
+playbooks/
+ ├─ site.yml
+ └─ smoke-test.yml
+
+ansible molecule bien meilleurs que smoke test.
+
+
+peux avoir un molecule global si besoin, sinon des smokes tests.
+peux tester les playooks depuis molecule.
+
