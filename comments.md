@@ -233,7 +233,7 @@ playbooks/replace_machine_shrink_mon.yaml
 ## file permissions
 utilisation de `umask` par defaut. Difficile.
 
-
+47 risky-file-permissions profile:safety tags:unpredictability
 
 ## Acces dictionnary value using key as attribute
 ```
