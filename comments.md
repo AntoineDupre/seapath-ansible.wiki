@@ -263,6 +263,11 @@ in order to link roles and their requirement, it's recommand to define in role's
 By default if namespace is not set, ansible galaxy will use author name. 
 Author names does not always follow namepace naming convention, using for exemple capital letter. Currently the project name space is `Seapath` and shall be properly set to `seapath`.
 
+Think of what can be moved and useful outside seapath (config ceph for exemple)
+OS configuration (debian, centos) have to stay here, specific to seapath
+CI configuration shall be moved.
+
+
 currently, roles are directly called from the repo playbook, whitout refering to a namespace. 
 README files refers as playbook exemple to a namespace `seapath_ansible` for roles that does not exist in the project.
 
