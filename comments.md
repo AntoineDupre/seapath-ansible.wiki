@@ -263,7 +263,8 @@ in order to link roles and their requirement, it's recommand to define in role's
 By default if namespace is not set, ansible galaxy will use author name. 
 Author names does not always follow namepace naming convention, using for exemple capital letter. Currently the project name space is `Seapath` and shall be properly set to `seapath`.
 
-Think of what can be moved and useful outside seapath (config ceph for exemple)
+Think of what can be moved and useful outside seapath 
+for exemple ceph seems to be stongly linked to seapath, see if it has sense to rename variable to be generic, like distribution, or if it depend on seapath architecture like clusters
 OS configuration (debian, centos) have to stay here, specific to seapath
 CI configuration shall be moved.
 
