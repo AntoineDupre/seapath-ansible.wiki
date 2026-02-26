@@ -353,3 +353,10 @@ create.yml is to build images
 
 
 testinfra with pytest: https://medium.com/@george.shuklin/testinfra-pytest-delights-3e0a7d5c84d2
+
+
+
+
+
+
+add test for scipt or tools that are deployed here 
