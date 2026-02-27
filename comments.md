@@ -385,3 +385,22 @@ ansible molecule bien meilleurs que smoke test.
 peux avoir un molecule global si besoin, sinon des smokes tests.
 peux tester les playooks depuis molecule.
 
+
+
+
+
+
+
+  ┌───────────────────────────────────────────────────┬─────────────────────────┬──────────────┐
+  │                       File                        │          Line           │ What to add  │
+  ├───────────────────────────────────────────────────┼─────────────────────────┼──────────────┤
+  │ roles/configure_libvirt_rdb_secret/tasks/main.yml │ 41 (Get Ceph key)       │ no_log: true │
+  ├───────────────────────────────────────────────────┼─────────────────────────┼──────────────┤
+  │ roles/configure_libvirt_rdb_secret/tasks/main.yml │ 64 (Set key in libvirt) │ no_log: true │
+  ├───────────────────────────────────────────────────┼─────────────────────────┼──────────────┤
+  │ roles/debian/tasks/main.yml                       │ 110 (Adding admin user) │ no_log: true │
+  ├───────────────────────────────────────────────────┼─────────────────────────┼──────────────┤
+  │ roles/centos/tasks/main.yml                       │ 83 (Adding admin user)  │ no_log: true │
+  ├───────────────────────────────────────────────────┼─────────────────────────┼──────────────┤
+  │ roles/oraclelinux/tasks/main.yml                  │ 117 (Adding admin user) │ no_log: true │
+  └───────────────────────────────────────────────────┴─────────────────────────┴──────────────┘
