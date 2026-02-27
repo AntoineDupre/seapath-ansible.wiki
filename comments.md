@@ -388,3 +388,32 @@ peux tester les playooks depuis molecule.
 
 
 
+****AJOUTER default/main****
+expose toutes ses variables dans defaults
+
+defaults/main.yml sert à exposer l’interface de configuration officielle du rôle.
+✔ Variables optionnelles
+
+→ Valeur par défaut cohérente
+→ Pas d’assert
+
+✔ Variables obligatoires sans valeur par défaut possible
+
+→ Valeur null
+→ assert au début du rôle
+
+✔ Variables configurables mais non critiques
+
+→ Valeur par défaut raisonnable
+→ Pas d’assert
+
+```
+# defaults/main.yml
+cluster: null
+```
+et 
+```
+- name: Faire quelque chose si cluster est défini
+  when:
+    - cluster is not none
+```
