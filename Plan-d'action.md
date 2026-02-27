@@ -45,22 +45,33 @@ Voir issue: https://github.com/seapath/ansible/issues/833#issuecomment-397311598
 **Plan d'action:**
 - Critique: Script a revoir entièrement
 
-Refactoring
+**Refactoring**
 
-Add unitest for each refactored role
-Identify critical role and add unitest
+- Add unitest for each refactored role
+- Identify critical role and add unitest
 
+Difficile de refactor sans test, donc l'approche c'est d'essayer d'ajouter des tests lorsque l'on refactor pour garantir justement que le comportement d'origine est respecté. Difficile d'etre sur de ne pas casser quelque chose sans test
+Test = grarantie de focntionnalité.
 
-Replace `changed_when: true` with conditional logic across all roles
+- Replace `changed_when: true` with conditional logic across all roles
 
-Extract duplicate code into shared roles/task files
-idepempotency
+- Extract duplicate code into shared roles/task files
+
+**idepempotency**
+
   Approach with state description / not task
+  Exemple wipe
   Use ansible tools to describe a state, and dont rely on script action. Even if a scipt perform something, it has to be describe as a state: https://github.com/seapath/ansible/pull/877
   Eliminate `shell: "{{ item }}"` pattern
   
 
 tag
+Mettre des tags partout
+Ex :
+tags: [vim], [logging], [accounts], [grub], [network] Ça permet de faire --tags logging ou --skip-tags network.
+Marquer le role non idempotent pour pouvoir les desactiver.
+
+
 
 Acces dictionnary value using key as attribute
 
@@ -79,4 +90,5 @@ Refactor pipeline
 
 
 Amelioration
+
 
