@@ -345,7 +345,7 @@ Ex :
 tags: [vim], [logging], [accounts], [grub], [network]
 Ça permet de faire --tags logging ou --skip-tags network.
 
-
+Marquer le role non idempotent pour pouvoir les desactiver.
 
 
 create.yml is to build images
@@ -388,19 +388,3 @@ peux tester les playooks depuis molecule.
 
 
 
-
-
-
-  ┌───────────────────────────────────────────────────┬─────────────────────────┬──────────────┐
-  │                       File                        │          Line           │ What to add  │
-  ├───────────────────────────────────────────────────┼─────────────────────────┼──────────────┤
-  │ roles/configure_libvirt_rdb_secret/tasks/main.yml │ 41 (Get Ceph key)       │ no_log: true │
-  ├───────────────────────────────────────────────────┼─────────────────────────┼──────────────┤
-  │ roles/configure_libvirt_rdb_secret/tasks/main.yml │ 64 (Set key in libvirt) │ no_log: true │
-  ├───────────────────────────────────────────────────┼─────────────────────────┼──────────────┤
-  │ roles/debian/tasks/main.yml                       │ 110 (Adding admin user) │ no_log: true │
-  ├───────────────────────────────────────────────────┼─────────────────────────┼──────────────┤
-  │ roles/centos/tasks/main.yml                       │ 83 (Adding admin user)  │ no_log: true │
-  ├───────────────────────────────────────────────────┼─────────────────────────┼──────────────┤
-  │ roles/oraclelinux/tasks/main.yml                  │ 117 (Adding admin user) │ no_log: true │
-  └───────────────────────────────────────────────────┴─────────────────────────┴──────────────┘
