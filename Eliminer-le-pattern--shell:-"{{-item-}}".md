@@ -1,5 +1,3 @@
-# Audit : Eliminer le pattern `shell: "{{ item }}"`
-
 ## Probleme
 
 4 taches dans le repo executent des commandes arbitraires depuis des variables via le module `shell` ou `command` dans une boucle. Ce pattern :
