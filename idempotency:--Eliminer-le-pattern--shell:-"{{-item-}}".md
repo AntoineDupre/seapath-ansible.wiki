@@ -11,9 +11,9 @@
 
 ### Playbook dupliqué Debian/OracleLinux/Yocto
 
-**Fichier :** `playbooks/seapath_setup_prerequisdebian.yaml:95`
-**Fichier :** `playbooks/seapath_setup_prerequisoraclelinux.yaml:87`
-**Fichier :** `playbooks/seapath_setup_prerequisyocto.yaml:59`
+- [playbooks/seapath_setup_prerequisdebian.yaml](https://github.com/seapath/ansible/blob/57d2e1ac331be74182517eceddb638ac8aed2ff1/playbooks/seapath_setup_prerequisdebian.yaml#L95)
+- [playbooks/seapath_setup_prerequisoraclelinux](https://github.com/seapath/ansible/blob/57d2e1ac331be74182517eceddb638ac8aed2ff1/playbooks/seapath_setup_prerequisoraclelinux.yaml#L87) 
+- [playbooks/seapath_setup_prerequisyocto](https://github.com/seapath/ansible/blob/57d2e1ac331be74182517eceddb638ac8aed2ff1/playbooks/seapath_setup_prerequisyocto.yaml#L59)
 
 ```yaml
 - name: Run extra commands after upload
@@ -26,62 +26,9 @@
 
 La variable `commands_to_run_after_upload` est une liste de chaines de commandes shell arbitraires definies dans l'inventaire.
 
-## Comment corriger
+**Comment corriger**
 
-### Remplacer par des taches explicites ou une liste de commandes validee
-
-**Option A — Si la liste de commandes est courte et connue :** remplacer par des taches explicites dans un fichier de taches partage :
-
-```yaml
-# tasks/post_upload_commands.yml
-- name: Restart specific service after upload
-  ansible.builtin.systemd:
-    name: "{{ item }}"
-    state: restarted
-  loop: "{{ services_to_restart_after_upload | default([]) }}"
-  when: services_to_restart_after_upload is defined
-
-- name: Run post-upload script
-  ansible.builtin.command:
-    cmd: "{{ post_upload_script }}"
-  when: post_upload_script is defined
-  changed_when: false
-```
-
-**Option B — Si des commandes arbitraires sont vraiment necessaires :** ajouter une validation et `no_log` :
-
-```yaml
-- name: Run extra commands after upload
-  ansible.builtin.shell:
-    cmd: "{{ item }}"
-  loop: "{{ commands_to_run_after_upload }}"
-  when: commands_to_run_after_upload is defined
-  no_log: true
-  changed_when: true
-```
-
-Cela empeche au minimum les commandes d'apparaitre dans les logs.
-
-**Option C — Extraire dans un script :** mettre toutes les commandes post-upload dans un seul script deploye sur l'hote :
-
-```yaml
-- name: Deploy post-upload script
-  ansible.builtin.template:
-    src: post_upload.sh.j2
-    dest: /tmp/post_upload.sh
-    mode: '0755'
-  when: commands_to_run_after_upload is defined
-
-- name: Run post-upload script
-  ansible.builtin.command:
-    cmd: /tmp/post_upload.sh
-  when: commands_to_run_after_upload is defined
-  changed_when: true
-```
-
-### Dedupliquer le code partage
-
-Puisque les 3 playbooks prerequis ont la tache identique, l'extraire dans un fichier de taches partage :
+Des commandes arbitraires sont elles vraiment necessaires ? Si oui, puisque les 3 playbooks prerequis ont la tache identique, l'extraire dans un role :
 
 ```yaml
 # tasks/run_post_upload_commands.yml
@@ -90,7 +37,6 @@ Puisque les 3 playbooks prerequis ont la tache identique, l'extraire dans un fic
     cmd: "{{ item }}"
   loop: "{{ commands_to_run_after_upload }}"
   when: commands_to_run_after_upload is defined
-  no_log: true
   changed_when: true
 ```
 
@@ -104,8 +50,7 @@ Puis dans chaque playbook :
 
 
 ### Role d'expansion Ceph
-
-**Fichier :** `roles/ceph_expansion_lv/tasks/main.yml:112`
+- [roles/ceph_expansion_lv](https://github.com/seapath/ansible/blob/57d2e1ac331be74182517eceddb638ac8aed2ff1/roles/ceph_expansion_lv/tasks/main.yml#L112)
 
 ```yaml
 - name: Resize ceph-osd
@@ -122,17 +67,12 @@ Cette instance presente egalement :
 - L'utilisation de `changed_when: true` (voir AUDIT_CHANGED_WHEN_FR.md)
 
 
-### Remplacer par des commandes explicites
+
+**Comment corriger**
+
+ Remplacer par des commandes explicites
 
 ```yaml
-# AVANT — meme commande repetee deux fois via boucle
-- name: Resize ceph-osd
-  command: "{{ item }}"
-  with_items:
-    - "/usr/bin/ceph-bluestore-tool bluefs-bdev-expand --path {{ path }}"
-    - "/usr/bin/ceph-bluestore-tool bluefs-bdev-expand --path {{ path }}"
-
-# APRES — une seule commande explicite (supprimer le doublon)
 - name: Resize ceph-osd
   ansible.builtin.command:
     cmd: >-
