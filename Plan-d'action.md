@@ -80,7 +80,7 @@ Les règles désactivé sont:
 | unnamed-task | Correspond aux taches de debug | La règle ne devrait pas etre désactivé globalement, mais devrait être explicitement désactiver via `# noqa: ` dans le code |
 | yaml | Correspond aux erreurs de plus de 80 caractères par ligne | La règle des 80 characteres doit etre désactivées dans `.yamllint` au lieu de désactiver tous le linter yaml |
 | fqcn-builtins | Version d'ansible trop vieille a cause `ceph-ansible`| La version d'ansible est maintenant 2.16 et permet d'activer cette régle. [(Analyse détaillée)](https://github.com/AntoineDupre/seapath-ansible/wiki/Q&A-FQCN)
-| file permissions | | 
+| file permissions | Doit être fait fichier par fichier | Difficile à réaliser. Les permissions des fichiers vont dépandre des `umask` des OS utilisé. Ne devrait pas être désactivé et devrait faire l'objet d'un `# noqa` explicit |
 
 
 
