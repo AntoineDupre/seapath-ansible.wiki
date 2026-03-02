@@ -68,7 +68,7 @@ ansible-lint -c anslible-lint.conf --fix
 
 **Mises en garde importantes :**
 - Exclure le sous-module `ceph-ansible/` (deja exclu du linting)
-- Verifier les remplacements de `systemd:`  — `ansible.builtin.systemd_service` est le nom moderne mais `ansible.builtin.systemd` fonctionne aussi
+- Verifier les remplacements de `systemd:`  `ansible.builtin.systemd_service` est le nom moderne mais `ansible.builtin.systemd` fonctionne aussi
 - Le remplacement de `group:` doit faire attention a ne pas correspondre aux cles YAML comme `group:` a l'interieur des parametres des modules `file:` ou `copy:`
 
 ### Etape 3 : Revue manuelle
