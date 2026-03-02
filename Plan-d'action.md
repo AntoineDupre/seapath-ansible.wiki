@@ -82,6 +82,20 @@ Les règles désactivé sont:
 | fqcn-builtins | Version d'ansible trop vieille a cause `ceph-ansible`| La version d'ansible est maintenant 2.16 et permet d'activer cette régle. [(Analyse détaillée)](https://github.com/AntoineDupre/seapath-ansible/wiki/Q&A-FQCN)
 | file permissions | Doit être fait fichier par fichier | Difficile à réaliser. Les permissions des fichiers vont dépandre des `umask` des OS utilisé. Ne devrait pas être désactivé et devrait faire l'objet d'un `# noqa` explicit |
 
+Les cas d'usages qui ont amené a désactiver les règle de linter ne justifie pas de désactiver la totalité des vérifications. Il est recommendé de ciblé des règles spécifique (comme les 80 charactere par ligne) ou de désactiver explicitment dans le code via `# noqa` les lignes spécifiques où certaines vérification ne doivent pas etre effectuée.
+
+### Ajout de `pre-commit`
+
+`pre-commit` est un outil exécuté avant chaque commit sur la machine du développeur.  
+Il permet d’exécuter automatiquement les linters (par exemple `ansible-lint`, `yamllint`) avant que le code ne soit validé.
+
+Au lieu de découvrir les problèmes uniquement après un push ou lors de l’ouverture d’une Pull Request, les vérifications sont effectuées localement et fournissent un retour immédiat. Cela réduit significativement les échecs de CI causés par :
+
+- des problèmes de formatage mineurs  
+- des noms de tâches manquants  
+- des erreurs de syntaxe YAML  
+
+Le cycle de feedback est ainsi considérablement raccourci.
 
 
 ## Plan d'action
@@ -89,6 +103,18 @@ Les règles désactivé sont:
 - Ansible Vault: Ajout d'instruction explicite dans le README
 - Secret dans les logs: Problème réglé dans cette [merged PR](https://github.com/seapath/ansible/pull/880). Pratique à avoir a l'esprit pour les roles a venir.
 - **Problème critique** Injection cron job: A corriger. Le script doit etre ré-écrit proprement ([Details](https://github.com/AntoineDupre/seapath-ansible/wiki/Risque-d'injection-de-commande-dans-%60snmp_getdata.py%60#comment-corriger))
+
+### Q&A
+ - linter: 
+    - Supprimer les règles de la `skip_list`
+    - Desactiver dans les fichiers directement les zones ou certaine regle doivent etre désaciver
+    - configurer yamllint avec la regle des 80 charactere
+    - corriger avec `ansible-lint -c ansible-lint.config --fix`
+Avertissement: Appliquer le linter pour corriger la syntax YAML et les FQCN risque de provoquer beaucoup de conflit avec les PR et branches en cours. Il est recommandé de planifier cette tache et prevenir les contributeur.
+
+ - CI
+
+
 
 **Plan d'action:**
 - Critique: Script a revoir entièrement
