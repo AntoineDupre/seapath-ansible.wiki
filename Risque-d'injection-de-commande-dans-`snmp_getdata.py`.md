@@ -119,3 +119,10 @@ def run_command_safe(command_list):
     except (subprocess.TimeoutExpired, OSError):
         ...
 ```
+### Exécuter le cron job avec un utilisateur dédié.
+Le job ansible devrait déployé un utilisateur dédié pour exécuter ce cron job, afin qu'il ne s'exécute pas en tant que root, et bien délimiter ce que le cron job peut faire.
+
+
+### Test unitaire:
+Des tests unitaires python devrait etre ajouter pour s'assurer des comportements souhaiter d'un tel script, et garantir la bonne gestion des erreurs.
+
