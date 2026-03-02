@@ -1,4 +1,3 @@
-# Audit : Activer le linting `fqcn-builtins` et migrer les noms de modules
 
 ## Probleme
 
