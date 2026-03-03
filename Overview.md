@@ -19,28 +19,28 @@
 **[Sécurité]**
 | Points | Taches | Description |
 | ------ | ------ | ----------- |
-| [0] | [Secret proteger](#Secret-protégé) | faire attention au log |
-| [1] | [Ansible Vault](#Ansible-Vault): | sensibiliser a l'utilisation de Ansible Vault |
-| [3] | [Porter des scripts](#Audit-Script) |  faire attention aux scripts |
-| [3] | [Utilisateur par service](#Utilisateur-par-service) | limiter les privileges des services |
+| [0] | [Secret proteger](#Secret-protégé) | S'assurer que les secrets n'apparaissent pas dans le log produit par ansible. Utilisation de `no_log: True` |
+| [1] | [Ansible Vault](#Ansible-Vault): | Le projet ne comporte pas de secret, mais il est important de sensibiliser les utilisateurs et les rédacteur de playbook aux enjeux de protéger les mots de passes et secret via AnsibleVault |
+| [3] | [Porter des scripts](#Audit-Script) | Auditer les scripts déployés par ansible. Le projet contient des scripts qui sont souvent cachés dans la structure d'un role. Les scripts ainsi déployé doivent resté minimaliste et ne pas introduire de logique trop complexe (voir email sécurité snmp sur mailing list seapath|
+| [3] | [Utilisateur par service](#Utilisateur-par-service) | S'assurer que les services déployés, particulièrement ceux qui exécute des scripts ou de la logique customisée, s'execute avec des permissions limitées et un utilisateur dédié |
 
 **[Production Friendly]**
 | Points | Taches | Description |
 | ------ | ------ | ----------- |
-| [3] | [Documentation des varibables](#Documentation-des-varibables) | default dans les roles |
-| [2] | [Role de ci](#role-de-ci) | déplacer les roles de ci dans un repo externe |
-| [1] | [Inventaire](#Inventaire) | exemple |
-| [5] | [change when](#change-when) | | 
-| [5] | [Action vers Etats](#action-vers-etat) | refactor action vers etats |
-| [8] | [Idempotency](#idempotency) |   --check |
-| [2] | [Tags](#tags) |  utilisation de tag |
+| [3] | [Documentation des varibables](#Documentation-des-varibables) | Ajouter `default/main.yml` dans tous les roles ansible afin de facilement documenter les variables, exposer l'interface de configuration officielle du role, et données des valeurs par défaut |
+| [2] | [Role de ci](#role-de-ci) | Déplacer les roles qui ne sont pas en lien avec la configuration de seapath (les roles propres à la configuration du CI) dans un repo annexe. |
+| [1] | [Inventaire](#Inventaire) | Déplacer les inventaires d'exemple dans un dossier `exemple_inventaire` afin de ne pas mélanger les exemples avec les potentielles inventaires ou configurations officielles ou de productions. |
+| [5] | [change when](#change-when) | Revoir l'implémentation du pattern `change_when` et s'assurer qu'il correspondent a une logique conditionnelle valide. Il est important que les changements soit correctement reporter a ansible afin de permettre l'utilisation de `--check` en production, afin de vérifier l'état de la configuration | 
+| [5] | [Action vers Etats](#action-vers-etat) | Revoir la structure des roles afin d'eviter que les roles ressembles a une série d'action a effectuer. Un role est une description d'état a atteindre sur la machine. L'utilisation de `shell` ou de `commande` doit donc être utiliser avec minutie. |
+| [8] | [Idempotency](#idempotency) | S'assurer que les taches puissent être appliqué deux fois de suite, sans que la deuxieme applications produise de changement. |
+| [2] | [Tags](#tags) |  utilisation de tag | Les taches dans des roles peuvent doivent contenir des tags, afin de les identifier. Le minimum est de mettre un tag correspondant au role a toute les taches d'un même role |
 
 **[Test unitaire]**
 | Points | Taches | Description |
 | ------ | ------ | ----------- |
-| [3] | [Test script](#test-script) | | 
-| [8] | [Test roles](#test-roles) | | 
-| [8] | [Test playbook](#test-playbook) | | 
+| [3] | [Test script](#test-script) | Les scripts complexes doivent avoir des tests unitaires afin de garantir leurs logiques.  | 
+| [8] | [Test roles](#test-roles) | Les tests actuelles sont des tests fonctionnelles, des tests unitaires indépendant devrait etre ajouté.| 
+| [8] | [Test playbook](#test-playbook) | Les playbooks doivent avoir des tests. Les playbooks correspond à l'interface offerte aux utilisateurs, ils doivent etre fiable et testé.| 
 
 
 ### Approche envisagée
