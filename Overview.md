@@ -86,6 +86,7 @@ L'idée est d'alléger les tests fonctionnelles de tous les tests qui sont propr
 
 La PR propose de séparer les tests Q&A, mais l'idée générale est également d'ajouter une étape de tests unitaires avec molécules (qui ne nécessite pas de machine physique dédiée).
  
+<img width="668" height="386" alt="image" src="https://github.com/user-attachments/assets/0a29e8fd-0e7b-49e0-8b04-38dcb6a098da" />
 
 ***
 
