@@ -90,8 +90,74 @@ La PR propose de séparer les tests Q&A, mais l'idée générale est également 
 ***
 
 ### Améliotation linter
+`ansible-lint` est un linter qui verifie la structure des fichiers yaml et qui vérifie que le projet respecte les conventions, les standards et bonnes pratiques d'ansible.
+
+Des vérifications sont désactivé, et devrait être réactiver afin d'améliorer la qualité global. En terme de qualité, il faut considéré la mentra suivante: 
+```
+If a rule is not automatically check in your code, it's not your rule.
+```
+
+Les règles désactivé sont:
+| Regle | Raison | Commentaire |
+| ----- | ------ | ----------- |
+| unnamed-task | Correspond aux taches de debug | La règle ne devrait pas etre désactivé globalement, mais devrait être explicitement désactiver via `# noqa: ` dans le code roblème réglé dans la PR https://github.com/seapath/ansible/pull/874  |
+| yaml | Correspond aux erreurs de plus de 80 caractères par ligne | La règle des 80 characteres doit etre désactivées dans `.yamllint` en ajoutant `line-length: disable` au lieu de désactiver tous le linter yaml.  |
+| fqcn-builtins | Version d'ansible trop vieille a cause `ceph-ansible`| La version d'ansible est maintenant 2.16 et permet d'activer cette régle. [(Analyse détaillée)](https://github.com/AntoineDupre/seapath-ansible/wiki/Q&A-FQCN)
+| file permissions | Doit être fait fichier par fichier | Les fichiers sans mode vont utiliser les `umask` par défaut. Il semble que sur toute les distributions de seapath, le umask est le même `0022`. Donc les fichiers ont par défaut le mode `0644` et les répertories `0755`. Réglé dans un PR avec un approche qui utilise `# noqa` plutot que de définir les modes explicitement: https://github.com/seapath/ansible/pull/885 |
+
+Les cas d'usages qui ont amené a désactiver les règle de linter ne justifie pas de désactiver la totalité des vérifications.
+Les règles yaml et fqcn peuvent être facilement réglées en utilisant:
+```
+ansible-lint -c ansible-lint.conf --fix=yaml,fqcn
+```
+Il est important de prévoir cette opération avec les autres contributeurs, car ces modifications vont impactés la totalité du projet et généré beaucoup de conflits dans les branches et PR existante.
+
+
+
+
+
 ***
 ### Pre commit
+
+`pre-commit` est un outil exécuté avant chaque commit sur la machine du développeur.  
+Il permet d’exécuter automatiquement les linters (par exemple `ansible-lint`, `yamllint`) avant que le code ne soit validé.
+
+Au lieu de découvrir les problèmes uniquement après un push ou lors de l’ouverture d’une Pull Request, les vérifications sont effectuées localement et fournissent un retour immédiat. Cela réduit significativement les échecs de CI causés par :
+
+- des problèmes de formatage mineurs  
+- des noms de tâches manquants  
+- des erreurs de syntaxe YAML  
+
+Le cycle de feedback est ainsi considérablement raccourci.
+Cela garantit que tous les commits respectent les standards définis par le linter.
+En conséquence, les pull requests sont plus propres et les revues de code peuvent se concentrer sur la logique, l’architecture et la conception plutôt que sur des corrections de formatage.
+
+Cela garantit également que la version du linter est identique entre l’environnement d’intégration continue (CI) et celui des contributeurs, évitant ainsi les divergences entre les environnements locaux et la CI.
+
+**Coût de mise en place :**
+https://docs.ansible.com/projects/lint/configuring/?h=pre#pre-commit-setup
+
+Facile à configurer dans le dépôt du projet : il suffit de se référer au dépôt officiel ansible-lint pour obtenir une configuration standard.
+
+
+`.pre-commit-config.yaml`
+```
+---
+repos:
+  - repo: https://github.com/ansible/ansible-lint
+    rev: v26.1.1
+    hooks:
+      - id: ansible-lint
+        # additional_dependencies:
+        #   - ansible
+```
+
+La principale difficulté est que pre-commit doit être installé sur la machine des développeurs afin de s’exécuter localement avant chaque commit. Les utilisateurs doivent donc accepter ce workflow.
+```
+pip install pre-commit
+pre-commit install
+```
+
 ***
 ### anti patern
 ***
