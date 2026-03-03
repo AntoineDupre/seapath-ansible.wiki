@@ -12,7 +12,7 @@
 **[Refactoring basic]**
 | Points | Taches | Description |
 | ------ | ------ | ----------- |
-| [1] | [Anti-patern](#anti-patern) | Supprimer les patterns qui vont à l'encontre de la philosophie de ansible. |
+| [5] | [Anti-pattern](#anti-pattern) | Supprimer les patterns qui vont à l'encontre de la philosophie de ansible. |
 | [2] | [Tâche monolitique](#tache-monolitique) |  Décomposer un maximum les fichiers trop complexe en sous fichiers qui regroupent des éléments indépendants. |
 | [3] | [Code dupliqué](Duplication) |  Restructurer les roles pour eviter la duplication de code. Ceci concerne principalement les roles d'installation des distributions qui sont globalement identique. |
 
@@ -160,11 +160,57 @@ pre-commit install
 ```
 
 ***
-### anti patern
+### Anti pattern
+Certaine tache utilise des patterne qui sont contre la philosophie ansible. 
+Une analyse approfondie des patterns doit être mené.
+
+
+Pattern a revoir identifié:
+
+**shell: "{{ item }}"**: [Article détaillé](https://github.com/AntoineDupre/seapath-ansible/wiki/Eliminer-le-pattern--shell:-%22%7B%7B-item-%7D%7D%22)
+
+**Wipe approche** Il n'est pas recommandé de supprimer l'intégralité d'un répertoire avant de déployé un fichier. Ceci est fait par exemple [ici](https://github.com/seapath/ansible/blob/6ec11580566ef0296d0c79913af1393252abfb5d/roles/network_basics/tasks/main.yml#L5). Ceci casse le concepte d'idemptency car l'action de suppression sera toujours effectuée.
+
+L'approche recommandé est définir un role qui décrit que seul le fichier que l'on souhaite déployé soit présent.
+
 ***
 ### tache monolitique
+Des fichiers de taches de roles melangent de nombreuses taches indépendantes dans un seul fichier. Cela les rend :
+
+    Difficiles a relire — une PR touchant une section imacte le fichier entier
+    Difficiles a reutiliser — on ne peut pas inclure uniquement la section "utilisateur admin" sans tout executer
+    Difficiles a tester — pas moyen d'executer des sous-ensembles du role de maniere isolee
+    Difficiles a maintenir — trouver une tache specifique necessite de faire defiler des centaines de lignes
+
+Fichiers identifiés:
+```
+- roles/cephadm/tasks/main.yml
+- roles/debian/tasks/main.yml
+- roles/centos/tasks/main.yml
+- roles/oraclelinux/tasks/main.yml
+- roles/yocto/tasks/main.yml
+- roles/centos_physical_machine/tasks/main.yml
+- roles/debian_physical_machine/tasks/main.yml
+- roles/oraclelinux_physical_machine/tasks/main.yml
+- roles/debian_hardening/tasks/main.yml
+- roles/centos_hardening/tasks/main.yml
+```
+
+[Exemple de découpage](https://github.com/AntoineDupre/seapath-ansible/tree/refactor-centos-roles/roles/centos)
+
+[Explication détaillée](https://github.com/AntoineDupre/seapath-ansible/wiki/Decouper-les-gros-fichiers-de-taches)
+
 ***
 ### duplication
+
+Du code est dupliqué massivement entre les roles specifiques aux distributions et les roles de machines physiques. Des blocs de taches identiques sont copies-colles entre les variantes `debian`, `centos` et `oraclelinux`. Cela signifie :
+
+- **Les corrections de bugs doivent etre appliquees 3 fois** — une par distribution
+- **La divergence est inevitable** — les copies derivent au fil du temps (et c'est deja le cas)
+- **La charge de revue est triplee** — les PRs touchant une distribution devraient toucher les trois
+
+[Article détaillé](https://github.com/AntoineDupre/seapath-ansible/wiki/Code-dupliqu%C3%A9)
+
 ***
 ### Secret protégé
 ***
