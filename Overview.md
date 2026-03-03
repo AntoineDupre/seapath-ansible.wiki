@@ -264,6 +264,7 @@ Envisager d'ajouter une section d'information dans le README ou dans la document
 
 ## Ressources
 [Proposal molecule](https://github.com/seapath/ansible/pull/875)
+
 branches molecule:
  - [Exemple Basic](https://github.com/AntoineDupre/seapath-ansible/tree/proposal-molecule-test/roles/network_basics)
  - [Orchestrateur](https://github.com/AntoineDupre/seapath-ansible/blob/proposal-molecule-test/tox.ini)
