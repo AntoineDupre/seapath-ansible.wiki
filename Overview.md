@@ -1,14 +1,20 @@
 ### Taches
 
 **[Q&A]**
-- [1] [Amélioration CI](#Amélioration-CI): Creation de stage (Q&A / Molecule Test / Functionnal Test / Report) 
-- [1] [Améliotation linter](#Améliotation-linter): Activer les règles Manquantes et désactiver explicitement dans le code avec #noqa
-- [1] [Pre commit](#Pre-commit): Outils permettant de s'affranchir des problemes de Q&A dans les commits.
+
+| Points | Taches | Description |
+| ------ | ------ | ----------- |
+| [1] | [Amélioration CI](#Amélioration-CI) | Creation de stage dans le CI (Q&A / Molecule Test / Functionnal Test / Report) 
+| [1] | [Améliotation linter](#Améliotation-linter) | Activer les règles manquantes de `ansible-lint` et `yamllint` |
+| [1] | [Pre commit](#Pre-commit) | Ajout d'outil permettant de s'affranchir des problemes de Q&A dans les commits. |
+
 
 **[Refactoring basic]**
-- [1] [Anti-patern](#anti-patern): exemple shell {item} et pr wipe
-- [2] [Tâche monolitique](#tache-monolitique): Décomposer un maximum les taches fichiers en sous taches.
-- [3] [Code dupliqué](Duplication): Restructurer les roles autours 
+| Points | Taches | Description |
+| ------ | ------ | ----------- |
+| [1] | [Anti-patern](#anti-patern) | Supprimer les patterns qui vont à l'encontre de la philosophie de ansible.
+| [2] | [Tâche monolitique](#tache-monolitique) |  Décomposer un maximum les fichiers trop complexe en sous fichiers qui regroupent des éléments indépendants.
+| [3] | [Code dupliqué](Duplication) |  Restructurer les roles pour eviter la duplication de code. Ceci concerne principalement les roles d'installation des distributions qui sont globalement identique.
 
 **[Sécurité]**
 - [0] [Secret proteger](#Secret-protégé): faire attention au log
