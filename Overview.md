@@ -213,8 +213,27 @@ Du code est dupliqué massivement entre les roles specifiques aux distributions 
 
 ***
 ### Secret protégé
+Problème réglé: https://github.com/seapath/ansible/pull/880
+
+Ajouter `no_log: true` à toutes les tâches qui manipulent des secrets ou des mots de passe.
+
+Lorsque Ansible exécute une tâche, il enregistre l’ensemble des paramètres de la tâche (entrée et sortie) dans  `stdout` ainsi que dans le fichier `ansible.log`. Si une tâche manipule un mot de passe ou une clé secrète, celui-ci apparaît en clair dans: 
+- La sortie terminal de la personne qui exécute le playbook
+- Le fichier `ansible.log` sur le disque
+- Les logs de CI/CD (GitHub Actions, Jenkins, etc.)
+- Le contenu des variables enregistrées si elles sont affichées via `debug`
+
+L’ajout de `no_log: true` indique à Ansible de masquer les entrées et sorties de la tâche dans tous les logs.  ([doc](https://docs.ansible.com/projects/ansible/latest/reference_appendices/logging.html#protecting-sensitive-data-with-no-log))
+
+
 ***
 ### Ansible Vault
+Le projet ne semble pas etre concerné pour le moment. Il est important de s'assurer qu'il n'existe pas de clés ou de secret acessible dans la configuration (génralement dans les inventaires.).
+
+Il est important néanmoins de connaitre `Ansible vault` qui permet de sécuriser les secrets en cas de besoin, ou dans l'écriture d'inventaires clients.
+
+Envisager d'ajouter une section d'information dans le README ou dans la documentation des inventaires, ou dans les inventaires d'exemple.
+
 ***
 ### Audit Script
 ***
