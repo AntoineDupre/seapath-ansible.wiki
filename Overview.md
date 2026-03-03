@@ -259,3 +259,15 @@ Envisager d'ajouter une section d'information dans le README ou dans la document
 ***
 ### test playbook
 ***
+
+
+
+## Ressources
+[Proposal molecule](https://github.com/seapath/ansible/pull/875)
+branches molecule:
+ - [Exemple Basic](https://github.com/AntoineDupre/seapath-ansible/tree/proposal-molecule-test/roles/network_basics)
+ - [Orchestrateur](https://github.com/AntoineDupre/seapath-ansible/blob/proposal-molecule-test/tox.ini)
+ - [Test avec cluster (plusieurs machines)](https://github.com/AntoineDupre/seapath-ansible/tree/molecule-libvirtadmin/roles/add_libvirtadmin_user)
+ - [Test systemd + environement ressources partagés + custum image](https://github.com/AntoineDupre/seapath-ansible/tree/refactor-centos-roles/roles/centos)
+ - [Verifier Testinfra](https://github.com/AntoineDupre/seapath-ansible/tree/testinfra--backup-restore/roles/backup_restore)
+ - [Mock dans molecule](https://github.com/AntoineDupre/seapath-ansible/tree/mock-molecule-test/roles/network_sriovpool)
