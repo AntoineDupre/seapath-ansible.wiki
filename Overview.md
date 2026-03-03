@@ -12,29 +12,35 @@
 **[Refactoring basic]**
 | Points | Taches | Description |
 | ------ | ------ | ----------- |
-| [1] | [Anti-patern](#anti-patern) | Supprimer les patterns qui vont à l'encontre de la philosophie de ansible.
-| [2] | [Tâche monolitique](#tache-monolitique) |  Décomposer un maximum les fichiers trop complexe en sous fichiers qui regroupent des éléments indépendants.
-| [3] | [Code dupliqué](Duplication) |  Restructurer les roles pour eviter la duplication de code. Ceci concerne principalement les roles d'installation des distributions qui sont globalement identique.
+| [1] | [Anti-patern](#anti-patern) | Supprimer les patterns qui vont à l'encontre de la philosophie de ansible. |
+| [2] | [Tâche monolitique](#tache-monolitique) |  Décomposer un maximum les fichiers trop complexe en sous fichiers qui regroupent des éléments indépendants. |
+| [3] | [Code dupliqué](Duplication) |  Restructurer les roles pour eviter la duplication de code. Ceci concerne principalement les roles d'installation des distributions qui sont globalement identique. |
 
 **[Sécurité]**
-- [0] [Secret proteger](#Secret-protégé): faire attention au log
-- [1] [Ansible Vault](#Ansible-Vault): sensibiliser a l'utilisation de Ansible Vault
-- [3] [Porter des scripts](#Audit-Script): faire attention aux scripts
-- [3] [Utilisateur par service](#Utilisateur-par-service): limiter les privileges des services
+| Points | Taches | Description |
+| ------ | ------ | ----------- |
+| [0] | [Secret proteger](#Secret-protégé) | faire attention au log |
+| [1] | [Ansible Vault](#Ansible-Vault): | sensibiliser a l'utilisation de Ansible Vault |
+| [3] | [Porter des scripts](#Audit-Script) |  faire attention aux scripts |
+| [3] | [Utilisateur par service](#Utilisateur-par-service) | limiter les privileges des services |
 
 **[Production Friendly]**
-- [3] [Documentation des varibables](#Documentation-des-varibables): default dans les roles
-- [2] [Role de ci](#role-de-ci): déplacer les roles de ci dans un repo externe
-- [1] [Inventaire](#Inventaire):  exemple
-- [5] [change when](#change-when):
-- [5] [Action vers Etats](#action-vers-etat): refactor action vers etats
-- [8] [Idempotency](#idempotency):  --check
-- [2] [Tags](#tags): utilisation de tag
+| Points | Taches | Description |
+| ------ | ------ | ----------- |
+| [3] | [Documentation des varibables](#Documentation-des-varibables) | default dans les roles |
+| [2] | [Role de ci](#role-de-ci) | déplacer les roles de ci dans un repo externe |
+| [1] | [Inventaire](#Inventaire) | exemple |
+| [5] | [change when](#change-when) | | 
+| [5] | [Action vers Etats](#action-vers-etat) | refactor action vers etats |
+| [8] | [Idempotency](#idempotency) |   --check |
+| [2] | [Tags](#tags) |  utilisation de tag |
 
 **[Test unitaire]**
-- [3] [Test script](#test-script): 
-- [8] [Test roles](#test-roles): 
-- [8] [Test playbook](#test-playbook): 
+| Points | Taches | Description |
+| ------ | ------ | ----------- |
+| [3] | [Test script](#test-script) | | 
+| [8] | [Test roles](#test-roles) | | 
+| [8] | [Test playbook](#test-playbook) | | 
 
 
 ### Approche envisagée
