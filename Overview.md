@@ -1,7 +1,7 @@
 ### Taches
 
 **[Q&A]**
-- [1] [Amélioration CI](###Amélioration-CI): Creation de stage (Q&A / Molecule Test / Functionnal Test / Report) 
+- [1] [Amélioration CI](#Amélioration-CI): Creation de stage (Q&A / Molecule Test / Functionnal Test / Report) 
 - [1] Améliotation linter: Activer les règles Manquantes et désactiver explicitement dans le code avec #noqa
 - [1] Pre commit: Outils permettant de s'affranchir des problemes de Q&A dans les commits.
 
