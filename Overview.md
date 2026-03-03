@@ -14,7 +14,7 @@
 | ------ | ------ | ----------- |
 | [5] | [Anti-pattern](#anti-pattern) | Supprimer les patterns qui vont à l'encontre de la philosophie de ansible. |
 | [2] | [Tâche monolitique](#tache-monolitique) |  Décomposer un maximum les fichiers trop complexe en sous fichiers qui regroupent des éléments indépendants. |
-| [3] | [Code dupliqué](Duplication) |  Restructurer les roles pour eviter la duplication de code. Ceci concerne principalement les roles d'installation des distributions qui sont globalement identique. |
+| [3] | [Code dupliqué](#Code-dupliqué) |  Restructurer les roles pour eviter la duplication de code. Ceci concerne principalement les roles d'installation des distributions qui sont globalement identique. |
 
 **[Sécurité]**
 | Points | Taches | Description |
@@ -201,7 +201,7 @@ Fichiers identifiés:
 [Explication détaillée](https://github.com/AntoineDupre/seapath-ansible/wiki/Decouper-les-gros-fichiers-de-taches)
 
 ***
-### duplication
+### Code dupliqué
 
 Du code est dupliqué massivement entre les roles specifiques aux distributions et les roles de machines physiques. Des blocs de taches identiques sont copies-colles entre les variantes `debian`, `centos` et `oraclelinux`. Cela signifie :
 
