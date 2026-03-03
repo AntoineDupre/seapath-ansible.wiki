@@ -2,33 +2,33 @@
 
 **[Q&A]**
 - [1] [Amélioration CI](#Amélioration-CI): Creation de stage (Q&A / Molecule Test / Functionnal Test / Report) 
-- [1] Améliotation linter: Activer les règles Manquantes et désactiver explicitement dans le code avec #noqa
-- [1] Pre commit: Outils permettant de s'affranchir des problemes de Q&A dans les commits.
+- [1] [Améliotation linter](#Améliotation-linter): Activer les règles Manquantes et désactiver explicitement dans le code avec #noqa
+- [1] [Pre commit](#Pre-commit): Outils permettant de s'affranchir des problemes de Q&A dans les commits.
 
 **[Refactoring basic]**
-- [1] anti patern: Supprimer l'utilisation 
-- [2] tache monolitique: Décomposer un maximum les taches fichiers en sous taches.
-- [3] duplication: Restructurer les roles autours 
+- [1] [Anti-patern](#anti-patern): exemple shell {item} et pr wipe
+- [2] [Tâche monolitique](#tache-monolitique): Décomposer un maximum les taches fichiers en sous taches.
+- [3] [Code dupliqué](Duplication): Restructurer les roles autours 
 
 **[Sécurité]**
-- [0] faire attention au log
-- [1] sensibiliser a l'utilisation de Ansible Vault
-- [3] faire attention au script
-- [3] limiter les privileges des services
+- [0] [Secret proteger](#Secret-protégé): faire attention au log
+- [1] [Ansible Vault](#Ansible-Vault): sensibiliser a l'utilisation de Ansible Vault
+- [3] [Porter des scripts](#Audit-Script): faire attention aux scripts
+- [3] [Utilisateur par service](#Utilisateur-par-service): limiter les privileges des services
 
 **[Production Friendly]**
-- [3] documentation des varibable: default dans les roles
-- [2] déplacer les roles de ci dans un repo externe
-- [1] Inventaire -> exemple
-- [5] change when
-- [5] refactor action vers etats
-- [8] idempotecy et --check
-- [2] utilisation de tag
+- [3] [Documentation des varibables](#Documentation-des-varibables): default dans les roles
+- [2] [Role de ci](#role-de-ci): déplacer les roles de ci dans un repo externe
+- [1] [Inventaire](#Inventaire):  exemple
+- [5] [change when](#change-when):
+- [5] [Action vers Etats](#action-vers-etat): refactor action vers etats
+- [8] [Idempotency](#idempotency):  --check
+- [2] [Tags](#tags): utilisation de tag
 
 **[Test unitaire]**
-- [3] test script
-- [8] test roles
-- [8] test playbook
+- [3] [Test script](#test-script): 
+- [8] [Test roles](#test-roles): 
+- [8] [Test playbook](#test-playbook): 
 
 
 ### Approche envisagée
@@ -72,36 +72,46 @@ Voir proposal: https://github.com/seapath/ansible/pull/886
 
 L'idée est d'alléger les tests fonctionnelles de tous les tests qui sont propre au repo ansible. Les machines qui exécutes les tests fonctionnelles sont des ressources limités, et il est préférable de ne pas les surcharger ou les polluer avec des tests qui peuvent etre exécutés dans des environnement plus standard.
 
-La PR propose de séparer les tests Q&A, mais l'idée générale est également d'ajouter une étape de tests unitaires avec molécules (qui ne nécessite pas de machine physique dédié).
+La PR propose de séparer les tests Q&A, mais l'idée générale est également d'ajouter une étape de tests unitaires avec molécules (qui ne nécessite pas de machine physique dédiée).
  
 
+***
 
- Creation de stage (Q&A / Molecule Test / Functionnal Test / Report) 
-- [1] Améliotation linter: Activer les règles Manquantes et désactiver explicitement dans le code avec #noqa
-- [1] Pre commit: Outils permettant de s'affranchir des problemes de Q&A dans les commits.
-
-**[Refactoring basic]**
-- [1] anti patern: Supprimer l'utilisation 
-- [2] tache monolitique: Décomposer un maximum les taches fichiers en sous taches.
-- [3] duplication: Restructurer les roles autours 
-
-**[Sécurité]**
-- [0] faire attention au log
-- [1] sensibiliser a l'utilisation de Ansible Vault
-- [3] faire attention au script
-- [3] limiter les privileges des services
-
-**[Production Friendly]**
-- [3] documentation des varibable: default dans les roles
-- [2] déplacer les roles de ci dans un repo externe
-- [1] Inventaire -> exemple
-- [5] change when
-- [5] refactor action vers etats
-- [8] idempotecy et --check
-- [2] utilisation de tag
-
-**[Test unitaire]**
-- [3] test script
-- [8] test roles
-- [8] test playbook
-
+### Améliotation linter
+***
+### Pre commit
+***
+### anti patern
+***
+### tache monolitique
+***
+### duplication
+***
+### Secret protégé
+***
+### Ansible Vault
+***
+### Audit Script
+***
+### Utilisateur par service
+***
+### documentation des varibables
+***
+### roles de ci
+***
+### Inventaire 
+***
+### change when
+***
+### Action vers Etat
+***
+### Idempotecy
+***
+### Tags
+***
+### test script
+***
+### test roles
+***
+### test playbook
+***
