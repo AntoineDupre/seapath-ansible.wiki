@@ -284,7 +284,8 @@ L’objectif est de maintenir une séparation claire entre l’automatisation de
 - roles/snmp/files/scripts/virt-df.sh
 ```
 
-** Complexité des script **
+** Complexité des scripts **
+Les scripts complexes doivent avoir des tests unitaires afin de garantir le bon fonctionnement. (cf 
 
 | # | File | Lines | Why it needs tests |                                                                                                                    
   |---|------|-------|--------------------|
@@ -300,20 +301,12 @@ L’objectif est de maintenir une séparation claire entre l’automatisation de
   | 10 | `backup_restore/files/scripts/backup_du.py` | 75 | `rbd du` output parsing, unit conversion, dict accumulation |
   | 11 | `ptp_status_vsock/files/ptp_vsock.py` | 50 | VSOCK threaded server, message routing, retry loop |
 
-** Risk **
-  | # | Script | Risk | Vulnerability | Root cause |
-  |---|--------|------|---------------|------------|
-  | 1 | `backup_du.py` | HIGH | OS command injection | User input interpolated into `shell=True` command |
-  | 2 | `snmp_getdata.py` | HIGH | Command injection via VM names | `shell=True` with VM names from `virsh list` |
-  | 3 | `backup-restore.sh` | HIGH | Arbitrary code execution | `source` of writable config file, unquoted vars in shell commands |
-  | 4 | `backup_full.sh` | HIGH | Command injection from config | `$remote_shell` executed as command, regex injection |
-  | 5 | `backup_inc.sh` | HIGH | Command injection from config | Same as `backup_full.sh` |
-  | 6 | `restore_vm.sh` | MEDIUM | Argument injection, path traversal | Unquoted variables, `$(cat)` in args |
-  | 7 | `virt-df.sh` | MEDIUM | Command injection via VM names | Unquoted VM names in shell commands |
-  | 8 | `edit_metadata.sh` | MEDIUM | Argument injection | Unquoted `$guest`, `$key`, backtick substitution |
-  | 9 | `ptpstatus.sh` | NONE | — | Properly quoted, no external input in commands |
-  | 10 | `setup_nic_irq_affinity.py` | LOW | Theoretical path traversal | NIC name used in `os.listdir` (read-only, harmless) |
-  | 11 | `ptp_vsock.py` | LOW | — | Hardcoded file paths, no shell commands |
+** Risk: command injection **
+Voir mailing list SEAPATH
+
+- Supprimer les pattern `supbprocess.checkout_output(cmd, shell=True ...)`
+- Faire attention avec `source` qui utilise des fichiers qui peuvent etre édité (vigilence `backup-restore.sh`)
+- Faire attention avec `$remote_shell`  (vigilence `backup_full.sh`, `backup_inc.sh`)
 
 
 
@@ -731,6 +724,8 @@ roles/snmp/files/scripts/virt-df.sh
 
 ***
 ### test roles
+
+TESTER LES SCIPTS DANS UN CONTEXTE DEXECUTION
 ***
 ### test playbook
 ***
