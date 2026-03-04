@@ -241,6 +241,23 @@ Envisager d'ajouter une section d'information dans le README ou dans la document
 ### Utilisateur par service
 
 ***
+
+### Avertissement sur l'utilisation des commandes.
+Les commandes ansible peuvent être paramétrés. Il est recommandé de bien lire la documentation lorsque des paramètres sont changés de leur valeur par défaut.  Un role ne connait pas forcément sont contextes d'exécution (nombre d'hote, stratégie de concurence, execution serie/parrallele ...), les paramètres par défaut sont pensé pour s'exécutrer de manière fiable. 
+
+Exemple. La command `fetch` de ansible permet de récupérer des données depuis différent hotes. Par defaut les variables provenant de différent hotes avec de même nom sont protégés par le fait que ansible ajoute une structure de fichier `/path/to/file `
+
+Ceci peut etre outrepassé via le parametre [flat](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/fetch_module.html#parameter-flat) La documentation spécifie:
+```
+This can be useful if working with a single host, or if retrieving files that are uniquely named per host.
+
+If using multiple hosts with the same filename, the file will be overwritten for each host.
+```
+
+Cette PR illustre les problèmes de concurence qui peuvent se produire lorsque cette option n'est pas par défaut: https://github.com/seapath/ansible/pull/876
+
+***
+
 ### Documentation des varibables
 Les utilisateurs doivent écrire ou adapter leurs propres inventaires et définir les variables nécessaires à l’exécution des rôles. Dans ce contexte, il est important que les variables attendues par chaque rôle soient clairement identifiées et documentées afin de faciliter leur utilisation et leur configuration.
 
@@ -474,10 +491,31 @@ Si une tache a deja une condition `when:` qui empeche la re-execution, `changed_
 
 ***
 ### Idempotecy: Action vers Etat
+[Action continue a avoir] Ceci n'est pas réellement une tache, mais une recommandation à avoir en tete lorsque l'on ecrit un role, ou lorsque des modificaitions sont apportés.
+
+Dans Ansible, on ne décrit pas ce que l’on veut faire,on décrit l’état que l’on souhaite obtenir.
+Un playbook doit exprimer ce que le système doit être, pas ce que l’on veut faire.
+
+Cette approche est au coeur du principe d’idempotence : relancer un playbook ne doit pas provoquer de modifications si l’état cible est déjà atteint
+
+Dans ce contexte, l’utilisation de commandes génériques (`command`, `shell`, etc.) doit être accompagnée de vérifications explicites de l’état du système, en particulier lorsque l’on ne dispose pas de module Ansible natif. Ces tâches de contrôle permettent de:
+- déterminer si une action est réellement nécessaire
+- éviter les exécutions répétées inutiles 
+- améliorer la précision du statut changed
+- rendre le rôle plus fiable et prévisible
+
+Un exemple de cette approche peut être observé dans la PR suivante: https://github.com/seapath/ansible/pull/877
+
+L’objectif est d’ajouter des tâches de vérification d’état avant ou après l’exécution d’une commande afin de déterminer si l’état cible est déjà atteint ou s’il vient effectivement d’être modifié.
+
+
 ***
+
+
 ### 
 ***
 ### Tags
+
 ***
 ### test script
 ***
