@@ -23,6 +23,9 @@
 | [1] | [Ansible Vault](#Ansible-Vault): | Le projet ne comporte pas de secret, mais il est important de sensibiliser les utilisateurs et les rédacteur de playbook aux enjeux de protéger les mots de passes et secret via AnsibleVault |
 | [3] | [Porter des scripts](#Audit-Script) | Auditer les scripts déployés par ansible. Le projet contient des scripts qui sont souvent cachés dans la structure d'un role. Les scripts ainsi déployé doivent resté minimaliste et ne pas introduire de logique trop complexe (voir email sécurité snmp sur mailing list seapath|
 | [3] | [Utilisateur par service](#Utilisateur-par-service) | S'assurer que les services déployés, particulièrement ceux qui exécute des scripts ou de la logique customisée, s'execute avec des permissions limitées et un utilisateur dédié |
+| | [Avertissement sur l'utilisation des commandes](#Avertissement_sur_l'utilisation_des_commandes) | Bien lire les recommandations de la documentation des commandes ansible avant de manipulé les paramètre et changer le comportement par défaut |
+
+
 
 **[Production Friendly]**
 | Points | Taches | Description |
