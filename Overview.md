@@ -239,6 +239,83 @@ Envisager d'ajouter une section d'information dans le README ou dans la document
 
 ***
 ### Audit Script
+L’objectif principal d’un dépôt Ansible est de décrire et d’appliquer l’état souhaité des machines à travers des rôles. Les playbooks et rôles doivent idéalement se limiter à la configuration du système et à la gestion de cet état.
+
+Cependant, le dépôt contient également plusieurs scripts déployés sur les machines (shell, Python, etc.). Ces scripts ne participent pas seulement à la configuration : ils embarquent parfois de la logique fonctionnelle exécutée en production. Ils deviennent alors une partie du logiciel réellement déployé, et non plus uniquement de l’automatisation.
+
+Ce mélange entre configuration (Ansible) et logique applicative (scripts) peut compliquer la maintenance, la compréhension et l’évolution du système.
+- Garder les scripts courts et simples, limités à des tâches utilitaires ou d’intégration.
+- Contrôler précisément leur exécution (services systemd, timers, appels explicites), afin d’éviter des comportements implicites ou difficiles à tracer.
+- Documenter clairement leur rôle et leur cycle de vie (quand ils sont exécutés, par qui, avec quels privilèges).
+- Pour des composants plus complexes, envisager un packaging dédié (paquet système, projet séparé, dépôt distinct), plutôt que de les maintenir directement dans les rôles Ansible.
+
+L’objectif est de maintenir une séparation claire entre l’automatisation de la configuration et le code exécuté en production, afin de conserver des rôles Ansible lisibles, maintenables et prévisibles.
+
+**Python script:**
+```
+- roles/backup_restore/files/scripts/backup_du.py
+- roles/backup_restore/files/scripts/get_metadata.py
+- roles/backup_restore/files/scripts/remove_disk_xml.py
+- roles/ci_yocto/get_system_info/files/get_system_info.py
+- roles/ci_yocto/run_tests/files/run_cyclictest.py
+- roles/configure_nic_irq_affinity/files/setup_nic_irq_affinity.py
+- roles/debian_tests/cukinia-tests/includes/ioperm.py
+- roles/debian_tests/cukinia-tests/includes/prctl.py
+- roles/debian_tests/cukinia-tests/includes/ptrace.py
+- roles/ptp_status_vsock/files/ptp_vsock.py
+- roles/snmp/files/snmp_getdata.py
+- roles/vmmgrapi/files/wsgi.py
+```
+
+
+**Bash script:**
+```
+- roles/backup_restore/files/scripts/backup-restore.sh
+- roles/backup_restore/files/scripts/backup_full.sh
+- roles/backup_restore/files/scripts/backup_inc.sh
+- roles/backup_restore/files/scripts/edit_metadata.sh
+- roles/backup_restore/files/scripts/edit_vmxml.sh
+- roles/backup_restore/files/scripts/restore_vm.sh
+- roles/ci_yocto/reboot_on_usb_drive/files/configure_boot_next_usb_drive.sh
+- roles/debian_hardening/files/mktmpdir.sh
+- roles/debian_hardening/files/terminal_idle.sh
+- roles/deploy_cephfs/files/wait-for-mds.sh
+- roles/ptp_status_vsock/files/ptpstatus/ptpstatus.sh
+- roles/snmp/files/scripts/virt-df.sh
+```
+
+** Complexité des script **
+
+| # | File | Lines | Why it needs tests |                                                                                                                    
+  |---|------|-------|--------------------|
+  | 1 | `snmp/files/snmp_getdata.py` | 348 | Multi-system health aggregation, embedded shell commands, XML/JSON parsing, disk-replace state machine |          
+  | 2 | `ptp_status_vsock/files/ptpstatus/ptpstatus.sh` | 631 | IEC 61850 SmpSync state machine, hex arithmetic, `pmc` output parsing |                        
+  | 3 | `backup_restore/files/scripts/backup-restore.sh` | 212 | 14 functions, multi-level TUI menus, config read/write |                                      
+  | 4 | `snmp/files/scripts/virt-df.sh` | 80 | RBD map/unmap, LVM diff via associative arrays, multi-fstype mount logic |
+  | 5 | `backup_restore/files/scripts/restore_vm.sh` | 83 | Multi-step restore pipeline, incremental diff application, metadata restore |
+  | 6 | `backup_restore/files/scripts/edit_metadata.sh` | 80 | Two-level TUI, nameref arrays, editor integration, file change detection |
+  | 7 | `backup_restore/files/scripts/backup_full.sh` | 56 | RBD snapshot loop, nested metadata loop, include/exclude regex filtering |
+  | 8 | `backup_restore/files/scripts/backup_inc.sh` | 55 | Incremental RBD diff export, latest snapshot detection |
+  | 9 | `configure_nic_irq_affinity/files/setup_nic_irq_affinity.py` | 73 | `/proc/irq` traversal, argparse, NIC/CPU count validation |
+  | 10 | `backup_restore/files/scripts/backup_du.py` | 75 | `rbd du` output parsing, unit conversion, dict accumulation |
+  | 11 | `ptp_status_vsock/files/ptp_vsock.py` | 50 | VSOCK threaded server, message routing, retry loop |
+
+** Risk **
+  | # | Script | Risk | Vulnerability | Root cause |
+  |---|--------|------|---------------|------------|
+  | 1 | `backup_du.py` | HIGH | OS command injection | User input interpolated into `shell=True` command |
+  | 2 | `snmp_getdata.py` | HIGH | Command injection via VM names | `shell=True` with VM names from `virsh list` |
+  | 3 | `backup-restore.sh` | HIGH | Arbitrary code execution | `source` of writable config file, unquoted vars in shell commands |
+  | 4 | `backup_full.sh` | HIGH | Command injection from config | `$remote_shell` executed as command, regex injection |
+  | 5 | `backup_inc.sh` | HIGH | Command injection from config | Same as `backup_full.sh` |
+  | 6 | `restore_vm.sh` | MEDIUM | Argument injection, path traversal | Unquoted variables, `$(cat)` in args |
+  | 7 | `virt-df.sh` | MEDIUM | Command injection via VM names | Unquoted VM names in shell commands |
+  | 8 | `edit_metadata.sh` | MEDIUM | Argument injection | Unquoted `$guest`, `$key`, backtick substitution |
+  | 9 | `ptpstatus.sh` | NONE | — | Properly quoted, no external input in commands |
+  | 10 | `setup_nic_irq_affinity.py` | LOW | Theoretical path traversal | NIC name used in `os.listdir` (read-only, harmless) |
+  | 11 | `ptp_vsock.py` | LOW | — | Hardcoded file paths, no shell commands |
+
+
 
 ***
 ### Utilisateur par service
