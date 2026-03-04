@@ -236,12 +236,134 @@ Envisager d'ajouter une section d'information dans le README ou dans la document
 
 ***
 ### Audit Script
+
 ***
 ### Utilisateur par service
+
 ***
-### documentation des varibables
+### Documentation des varibables
+Les utilisateurs doivent écrire ou adapter leurs propres inventaires et définir les variables nécessaires à l’exécution des rôles. Dans ce contexte, il est important que les variables attendues par chaque rôle soient clairement identifiées et documentées afin de faciliter leur utilisation et leur configuration.
+
+#### Ajout de fichiers `defaults/main.yml` dans les rôles Ansible
+
+Peu de rôles Ansible disposent de fichier `defaults/main.yml`. Ajouter ce fichier ce fichier dans les roles permet de centraliser l'ensemble de paramètre de configuration possible. 
+Les variables sont bien présentent dans les README, mais le fichier `defaults/main.yml` permet de :
+- documenter clairement les variables configurables du rôle
+- définir des valeurs par défaut garantissant un fonctionnement minimal
+- faciliter la réutilisation et la surcharge des variables par les playbooks ou les inventaires.
+- expose la configuration du rôle (permet de s'intégrer avec des outils comme ansible galaxy)
+
+Sa présence améliore la lisibilité, la maintenabilité et la standardisation des rôles dans le projet.
+
+** Types de variables **
+`defaults/main.yml` définit les variables configurables d’un rôle avec la priorité la plus faible dans Ansible.
+
+1 - Variable optionnelle:
+Variable configurable mais non obligatoire.
+ - possède une valeur par défaut cohérente
+ - ne nécessite pas de validation dans le role
+
+```yaml
+# defaults/main.yml
+app_port: 8080
+app_user: myapp
+```
+
+2 - Variable obligatoire (sans valeur par défaut possible)
+Le rôle ne peut pas fonctionner sans cette variable.
+- déclarée dans `defaults/main.yml`
+- valeur explicite `null`
+- validation avec `assert`
+
+```yaml
+# defaults/main.yml
+cluster: null
+```
+```yaml
+# tasks/validate.yml
+- assert:
+    that:
+      - cluster is not none
+    fail_msg: "cluster is not defined"
+```
+
+3 - Variable optionnelle activant une fonctionnalité
+La variable active une fonctionnalité seulement si elle est définie.
+- valeur par défaut `null`
+- condition `when`
+```yaml
+# defaults/main.yml
+monitoring_endpoint: null
+```
+```yaml
+when: monitoring_endpoint is not none
+```
+
+Mauvaises pratiques:
+- Variable  non documentée: Variable utilisée dans les tâches mais absente de defaults.
+- Variable vide: Ambigu et difficile à tester.
+```yaml
+cluster:
+```
+
+#### Ajouter des modèles `group_vars/`
+
+Créer un répertoire group_vars/ contenant des fichiers .example pour documenter les variables attendues par groupe. Ces fichiers serviraient de modèles de configuration pour les utilisateurs.
+
+```
+group_vars/
+├── all.yml.example
+├── cluster_machines.yml.example
+├── hypervisors.yml.example
+├── osds.yml.example
+├── standalone_machine.yml.example
+└── VMs.yml.example
+```
+`group_vars/all.yml.example`:
+
+```yaml
+# ===========================
+# SEAPATH Global Variables
+# ===========================
+
+# --- Admin User ---
+# admin_user: "admin"          # Required. Username for the admin account
+# admin_passwd: ""             # Optional. Hashed password (use `mkpasswd --method=sha-512`)
+# admin_ssh_keys: []           # Optional. List of SSH public keys
+
+# --- Network ---
+# gateway_addr: "192.168.1.1"  # Required. Default gateway IP
+# dns_servers:                  # Optional. List of DNS servers
+#   - "8.8.8.8"
+# subnet: 24                   # Optional. Default: 24
+# ntp_servers:                  # Optional. List of NTP servers
+#   - "pool.ntp.org"
+```
+
+`group_vars/cluster_machines.yml.example`:
+
+```yaml
+# ===========================
+# Cluster Machine Variables
+# ===========================
+
+# --- Cluster Networking (Required) ---
+# cluster_network: "192.168.55.0/24"     # Ceph cluster network CIDR
+# public_network: "{{ cluster_network }}" # Usually same as cluster_network
+# team0_0: "eth1"                         # First bonding interface
+# team0_1: "eth2"                         # Second bonding interface
+
+# --- Per-Host Variables (set in inventory, not here) ---
+# cluster_ip_addr        - This host's cluster IP
+# cluster_next_ip_addr   - Next node's cluster IP (for ring topology)
+# cluster_previous_ip_addr - Previous node's cluster IP
+# monitor_address        - Usually "{{ cluster_ip_addr }}"
+```
+
 ***
 ### roles de ci
+Voir PR https://github.com/seapath/ansible/pull/886
+
 ***
 ### Inventaire 
 ***
