@@ -283,7 +283,8 @@ L’objectif est de maintenir une séparation claire entre l’automatisation de
 - roles/snmp/files/scripts/virt-df.sh
 ```
 
-** Complexité des scripts **
+**Complexité des scripts**
+
 Les scripts complexes doivent avoir des tests unitaires afin de garantir le bon fonctionnement. (cf 
 
 | # | File | Lines | Why it needs tests |                                                                                                                    
