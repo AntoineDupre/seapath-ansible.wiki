@@ -305,6 +305,10 @@ Mauvaises pratiques:
 ```yaml
 cluster:
 ```
+Roles sans `defaults/main.yml`:
+
+`add_libvirtadmin_user`, `backup_restore`, `centos`, `centos_hypervisor`, `centos_physical_machine`, `ceph_expansion_lv`, `ceph_expansion_vg`, `ceph_prepare_installation`, `ci_centos`, `ci_cleanup_varlog`, `ci_reinstalliso`, `ci_restore_snapshot`, `ci_restoredd`, `ci_yocto`, `configure_libvirt_rdb_secret`, `configure_nic_irq_affinity`, `debian`, `debian_hardening`, `debian_hardening_physical_machine`, `debian_hypervisor`, `debian_physical_machine`, `debian_tests`, `deploy_cockpit_plugins`, `deploy_cukinia`, `deploy_python3_setup_ovs`, `deploy_vm_manager`, `detect_seapath_distro`, `hardware_customization_welotec`, `iptables`, `network_basics`, `network_buildhosts`, `network_clusternetwork`, `network_guestsinterfaces`, `network_netplan`, `network_networkdwait`, `network_resolved`, `network_sriovpool`, `oraclelinux`, `oraclelinux_physical_machine`, `oraclelinux_tests`, `ptp_status_vsock`, `snmp`, `yocto`
+
 
 #### Ajouter des modèles `group_vars/`
 
@@ -365,13 +369,23 @@ group_vars/
 Voir PR https://github.com/seapath/ansible/pull/886
 
 ***
-### Inventaire 
+### Rennomer le dossier inventaires en exemple_inventaire 
+Le projet contient aujourd’hui un répertoire `inventories/` qui regroupe principalement des inventaires d’exemples.
+
+Dans la pratique, `inventories/` va être le répertoire utilisés par les clients pour décrires leurs configuration.  Ils vont surement fork/clone le dépôt et construisent leur propre configuration dessus, où avoir leur propre dossier d’inventaire qu’ils souhaitent intégrer. Les inventaires d'exemple ne doivent pas cohabiter avec des inventaires de production ou provoqué des collision
+
+La recommandation est donc de restructurer l’arborescence en séparant clairement :
+- un espace destiné aux inventaires “utilisateur / production” (`inventories/`), et pouvant contenir des definitions de variables propres a des fournisseurs
+- un espace explicitement dédié aux exemples (`examples_inventories/`)
+
+Certain exemples peuvent être améliorer en introduisant une structure standardisée avec `group_vars/` et `host_vars/`.
+
 ***
 ### change when
 ***
-### Action vers Etat
+### Idempotecy: Action vers Etat
 ***
-### Idempotecy
+### 
 ***
 ### Tags
 ***
