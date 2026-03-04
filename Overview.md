@@ -31,7 +31,7 @@
 | Points | Taches | Description |
 | ------ | ------ | ----------- |
 | [3] | [Documentation des varibables](#Documentation-des-varibables) | Ajouter `default/main.yml` dans tous les roles ansible afin de facilement documenter les variables, exposer l'interface de configuration officielle du role, et données des valeurs par défaut |
-| [2] | [Role de ci](#role-de-ci) | Déplacer les roles qui ne sont pas en lien avec la configuration de seapath (les roles propres à la configuration du CI) dans un repo annexe. |
+| [2] | [Roles de ci](#roles-de-ci) | Déplacer les roles qui ne sont pas en lien avec la configuration de seapath (les roles propres à la configuration du CI) dans un repo annexe. |
 | [1] | [Inventaire](#Inventaire) | Déplacer les inventaires d'exemple dans un dossier `exemple_inventaire` afin de ne pas mélanger les exemples avec les potentielles inventaires ou configurations officielles ou de productions. |
 | [5] | [change when](#change-when) | Revoir l'implémentation du pattern `change_when` et s'assurer qu'il correspondent a une logique conditionnelle valide. Il est important que les changements soit correctement reporter a ansible afin de permettre l'utilisation de `--check` en production, afin de vérifier l'état de la configuration | 
 | [5] | [Action vers Etats](#action-vers-etat) | Revoir la structure des roles afin d'eviter que les roles ressembles a une série d'action a effectuer. Un role est une description d'état a atteindre sur la machine. L'utilisation de `shell` ou de `commande` doit donc être utiliser avec minutie. |
