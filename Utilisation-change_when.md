@@ -1,4 +1,3 @@
-
 ## Probleme
 
 **104 taches** dans le depot utilisent `changed_when: true`, ce qui marque inconditionnellement chaque execution comme "modifiee". Cela casse le modele d'idempotence d'Ansible :
@@ -98,9 +97,9 @@ Si une tache a deja une condition `when:` qui empeche la re-execution, `changed_
 
 ### Roles (73 instances)
 
-| Fichier | Tache | Categorie |
-|---------|-------|-----------|
-| [`roles/add_libvirtadmin_user/tasks/main.yml`](https://github.com/seapath/ansible/blob/6ec11580566ef0296d0c79913af1393252abfb5d/roles/add_libvirtadmin_user/tasks/main.yml#L39)| Get root user's home directory | Lecture seule, devrait etre `false` |
+| Fichier | Ligne | Tache | Categorie |
+|---------|-------|-------|-----------|
+| `roles/add_libvirtadmin_user/tasks/main.yml` | 39 | Get root user's home directory | Lecture seule, devrait etre `false` |
 | `roles/backup_restore/tasks/main.yml` | 29 | Check configuration of backup-restore.sh | Lecture seule, devrait etre `false` |
 | `roles/centos/handlers/main.yml` | 20 | Update Grub | Handler, acceptable |
 | `roles/centos_hypervisor/tasks/main.yml` | 184 | Load seapath-rt-host tuned profile | Necessite un conditionnel |
@@ -192,13 +191,3 @@ Si une tache a deja une condition `when:` qui empeche la re-execution, `changed_
 | `playbooks/seapath_update_yocto_standalone.yaml` | 19 | Apply update | Ponctuel, acceptable |
 | `playbooks/test_run_cukinia.yaml` | 42 | Run tests | Tache CI, priorite basse |
 | `playbooks/test_run_cukinia.yaml` | 65 | Run tests cluster test | Tache CI, priorite basse |
-
-## Priorite
-
-| Categorie | Nombre | Action |
-|-----------|--------|--------|
-| **Necessite une logique conditionnelle** | ~45 | Priorite haute — corriger avec des conditions basees sur la sortie |
-| **Lecture seule, devrait etre `false`** | ~5 | Correction rapide — changer `true` en `false` |
-| **Handler, acceptable** | ~15 | Aucune action necessaire |
-| **Garde par `when:`, acceptable** | ~10 | Priorite basse — ameliorer si pratique |
-| **Ponctuel / tache CI** | ~20 | Priorite basse |
