@@ -242,7 +242,84 @@ Envisager d'ajouter une section d'information dans le README ou dans la document
 
 ***
 ### Utilisateur par service
+Lors de la création d’un service systemd, il est recommandé d’appliquer le principe du moindre privilège. Le service ne doit disposer que des droits strictement nécessaires.
 
+**1. Utilisateur dynamique (recommandé par défaut)**
+Si le service n’a pas besoin d’un UID stable ni d’accéder à des ressources partagées, utiliser:
+```
+DynamicUser=yes
+```
+Cela crée un utilisateur éphémère géré automatiquement par systemd.
+Pour les fichiers nécessaires au service: 
+ - `RuntimeDirectory=`: crée un répertoire temporaire dans`/run` (données volatiles).
+ - `StateDirectory=`: crée un répertoire persistant dans `/var/lib`.
+
+Ces répertoires sont automatiquement créés avec les permissions adaptées.
+
+**2. Utilisateur dédié (si permissions ou capacités spécifiques)**
+Si le service doit accéder à des fichiers existants, partager des ressources ou utiliser des permissions, il est préférable de créer un utilisateur système dédié (via Ansible par exemple) et de définir explicitement:
+```
+# Service file
+User=service_user
+Group=service_user
+```
+Les permissions des fichiers et répertoires doivent alors être gérées explicitement dans l’automatisation.
+
+Ansible doit gérer les permissions et la creation de l'utilisateur:
+```
+- name: Create ptp dedicated user
+  ansible.builtin.user:
+    name: ptp
+    system: true
+    home: /var/lib/ptp
+    shell: /usr/sbin/nologin
+    create_home: false
+
+- name: Ensure ptp directory owned by ptp
+  ansible.builtin.file:
+    path: /var/lib/ptp
+    state: directory
+    owner: ptp
+    group: ptp
+    mode: "0750"
+```
+
+** Exécution en root (à éviter) **
+Un service ne doit être exécuté en root que s’il n’existe pas d’alternative (accès matériel, gestion réseau privilégiée, opérations système critiques).
+Dans la mesure du possible, préférer un utilisateur dédié avec des permissions systemd ciblées.
+
+
+#### Etat des service:
+
+Service avec utilisateurs définis (5/18) 
+| File | Setting |                                                                                                                                           
+  |------|---------|                                        
+  | `centos_physical_machine/templates/chrony-wait.service.j2` | `DynamicUser=yes` |                                                                           
+  | `debian_physical_machine/templates/chrony-wait.service.j2` | `DynamicUser=yes` |
+  | `oraclelinux_physical_machine/templates/chrony-wait.service.j2` | `DynamicUser=yes` |
+  | `ptp_status_vsock/files/ptp_vsock.service` | `DynamicUser=yes` |
+  | `vmmgrapi/files/gunicorn.service` | `User=root` (with `# DynamicUser=yes` commented out) |
+
+Service avec utilisateur root (13/18)
+  | File | Notes |
+  |------|-------|
+  | `centos_physical_machine/files/team0_x@.service` | Runs as root implicitly |
+  | `ci_yocto/synchronise_vms/templates/phc2sys.service.j2` | Runs as root implicitly |
+  | `configure_nic_irq_affinity/files/setup_nic_irq_affinity.service` | Writes to `/proc/irq` — needs root |
+  | `debian_grub_bootcount/files/system_check.service` | Runs as root implicitly |
+  | `debian_hardening/files/random-root-passwd.service` | Runs as root implicitly |
+  | `debian_physical_machine/files/team0_x@.service` | Runs as root implicitly |
+  | `deploy_cephfs/files/ceph-mds-ready@seapathcephfs.service` | Runs as root implicitly |
+  | `deploy_python3_setup_ovs/files/seapath-config_ovs.service` | Runs as root implicitly |
+  | `network_clusternetwork/files/hsr.service` | Runs as root implicitly |
+  | `network_networkdwait/templates/systemd-networkd-wait-online.service.j2` | Runs as root implicitly |
+  | `ptp_status_vsock/files/ptpstatus/ptpstatus.service` | Runs as root implicitly |
+  | `timemaster/templates/timemaster.service.j2` | Runs as root implicitly |
+  | `yocto/sriov/templates/sriov-configure.service.j2` | Runs as root implicitly |
+
+13 services s’exécutent tous en root par défaut.
+Certains ont légitimement besoin des privilèges root ( IRQ, configuration réseau, PTP, Ceph MDS). Il serait préférable de donner les permissions avec un utilisateur dédié.
+D’autres, comme `ptpstatus.service` ou `seapath-config_ovs.service`, pourraient potentiellement être renforcés en utilisant DynamicUser=yes ou un utilisateur de service dédié.
 ***
 
 ### Parametres commandes
@@ -543,6 +620,38 @@ ansible-playbook site.yml --skip-tags raw_cmd --check
 
 ***
 ### test script
+
+library/cluster_vm.py
+roles/backup_restore/files/scripts/backup_du.py
+roles/backup_restore/files/scripts/get_metadata.py
+roles/backup_restore/files/scripts/remove_disk_xml.py
+roles/ci_yocto/get_system_info/files/get_system_info.py
+roles/ci_yocto/run_tests/files/run_cyclictest.py
+roles/configure_nic_irq_affinity/files/setup_nic_irq_affinity.py
+roles/debian_tests/cukinia-tests/includes/ioperm.py
+roles/debian_tests/cukinia-tests/includes/prctl.py
+roles/debian_tests/cukinia-tests/includes/ptrace.py
+roles/ptp_status_vsock/files/ptp_vsock.py
+roles/snmp/files/snmp_getdata.py
+roles/vmmgrapi/files/wsgi.py
+scripts/get_osd.py
+
+roles/backup_restore/files/scripts/backup-restore.sh
+roles/backup_restore/files/scripts/backup_full.sh
+roles/backup_restore/files/scripts/backup_inc.sh
+roles/backup_restore/files/scripts/edit_metadata.sh
+roles/backup_restore/files/scripts/edit_vmxml.sh
+roles/backup_restore/files/scripts/restore_vm.sh
+roles/ci_yocto/reboot_on_usb_drive/files/configure_boot_next_usb_drive.sh
+roles/debian_hardening/files/mktmpdir.sh
+roles/debian_hardening/files/terminal_idle.sh
+roles/deploy_cephfs/files/wait-for-mds.sh
+roles/ptp_status_vsock/files/ptpstatus/ptpstatus.sh
+roles/snmp/files/scripts/virt-df.sh
+
+
+
+
 ***
 ### test roles
 ***
