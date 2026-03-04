@@ -34,8 +34,7 @@
 | [2] | [Roles de ci](#roles-de-ci) | Déplacer les roles qui ne sont pas en lien avec la configuration de seapath (les roles propres à la configuration du CI) dans un repo annexe. |
 | [1] | [Inventaire](#Rennomer-le-dossier-inventaires-en-exemple_inventaire) | Déplacer les inventaires d'exemple dans un dossier `exemple_inventaire` afin de ne pas mélanger les exemples avec les potentielles inventaires ou configurations officielles ou de productions. |
 | [5] | [change when](#change-when) | Revoir l'implémentation du pattern `change_when` et s'assurer qu'il correspondent a une logique conditionnelle valide. Il est important que les changements soit correctement reporter a ansible afin de permettre l'utilisation de `--check` en production, afin de vérifier l'état de la configuration | 
-| [5] | [Action vers Etats](#action-vers-etat) | Revoir la structure des roles afin d'eviter que les roles ressembles a une série d'action a effectuer. Un role est une description d'état a atteindre sur la machine. L'utilisation de `shell` ou de `commande` doit donc être utiliser avec minutie. |
-| [8] | [Idempotency](#idempotency) | S'assurer que les taches puissent être appliqué deux fois de suite, sans que la deuxieme applications produise de changement. |
+| [8] | [Action vers Etats: Idempotency](#Action-vers-Etat:-Idempotecy) | Revoir la structure des roles afin d'eviter que les roles ressembles a une série d'action a effectuer. Un role est une description d'état a atteindre sur la machine. L'utilisation de `shell` ou de `commande` doit donc être utiliser avec minutie.  S'assurer que les taches puissent être appliqué deux fois de suite, sans que la deuxieme applications produise de changement. |
 | [2] | [Tags](#tags) |  utilisation de tag | Les taches dans des roles peuvent doivent contenir des tags, afin de les identifier. Le minimum est de mettre un tag correspondant au role a toute les taches d'un même role |
 
 **[Test unitaire]**
@@ -640,7 +639,7 @@ Si une tache a deja une condition `when:` qui empeche la re-execution, `changed_
 `changed_when: true` peut mentir au moteur de convergence dans ce cass si la condition est vrai mais que la command n’a rien modifié ou a échoué., Les opérations ponctuelles peuvent être acceptées si elles sont gérées de manière idempotente (garde + preuve d’état) ; `changed_when: true` reste un dernier recours et doit être justifié.
 
 ***
-### Idempotecy: Action vers Etat
+### Action vers Etat: Idempotecy
 [Action continue a avoir] Ceci n'est pas réellement une tache, mais une recommandation à avoir en tete lorsque l'on ecrit un role, ou lorsque des modificaitions sont apportés.
 
 Dans Ansible, on ne décrit pas ce que l’on veut faire,on décrit l’état que l’on souhaite obtenir.
