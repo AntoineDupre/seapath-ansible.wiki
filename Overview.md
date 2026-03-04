@@ -382,6 +382,96 @@ Certain exemples peuvent être améliorer en introduisant une structure standard
 
 ***
 ### change when
+
+**104 taches** dans le depot utilisent `changed_when: true`, ce qui marque inconditionnellement chaque execution comme "modifiee". Cela casse le modele d'idempotence d'Ansible :
+
+- **Impossible de savoir si une execution de playbook a reellement modifie quelque chose** — chaque execution rapporte des changements
+- **Les handlers se declenchent toujours** — les taches qui font `notify` a un handler le declenchent a chaque execution, meme quand rien n'a change
+- **La piste d'audit est inutile** — le mode `--check` et les rapports de changements deviennent sans signification
+
+L'approche correcte est d'inspecter la sortie de la commande et de ne rapporter un changement que lorsque quelque chose a reellement change.
+
+Dans l'ensemble, il est préférable d'utiliser tant que possible des instructions native d'ansible.
+
+#### Comment corriger
+
+##### Pattern 1 : Les commandes en lecture seule doivent utiliser `changed_when: false`
+
+Les commandes qui ne font que **consulter** l'etat ne modifient jamais rien :
+
+```yaml
+# AVANT
+- name: Get root user's home directory
+  shell:
+    cmd: set -o pipefail && getent passwd root | cut -d ':' -f6
+    executable: /bin/bash
+  register: result
+  changed_when: true       # FAUX — c'est en lecture seule
+
+# APRES
+- name: Get root user's home directory
+  shell:
+    cmd: set -o pipefail && getent passwd root | cut -d ':' -f6
+    executable: /bin/bash
+  register: result
+  changed_when: false      # Cette commande ne modifie jamais rien
+```
+
+##### Pattern 2 : Les commandes avec une sortie detectable doivent utiliser une logique conditionnelle
+
+De nombreuses commandes produisent une sortie qui indique si un changement a eu lieu :
+
+```yaml
+# AVANT
+- name: Install cephadm
+  command: /tmp/cephadm install
+  changed_when: true
+
+# APRES
+- name: Install cephadm
+  command: /tmp/cephadm install
+  register: cephadm_install_result
+  changed_when: "'already' not in cephadm_install_result.stdout"
+```
+
+```yaml
+# AVANT
+- name: Create RBD pool if it doesn't exist
+  command: ceph osd pool create rbd
+  changed_when: true
+
+# APRES
+- name: Create RBD pool if it doesn't exist
+  command: ceph osd pool create rbd
+  register: pool_create_result
+  changed_when: "'already exists' not in pool_create_result.stderr"
+```
+
+##### Pattern 3 : Les handlers doivent toujours rapporter un changement
+
+Les handlers sont conçus pour ne s'executer que lorsqu'ils sont notifies, donc `changed_when: true` est acceptable ici puisqu'ils ne s'executent que lorsqu'une tache declencheuse a reellement change :
+
+```yaml
+# Ceux-ci sont OK — les handlers ne s'executent que lorsqu'ils sont notifies
+- name: Update-grub
+  command: update-grub
+  changed_when: true    # Acceptable dans un handler
+```
+
+##### Pattern 4 : Les operations ponctuelles gardees par `when:` sont acceptables
+
+Si une tache a deja une condition `when:` qui empeche la re-execution, `changed_when: true` est moins nuisible mais reste imprecis :
+
+```yaml
+# Moins critique — le garde when: empeche les re-executions
+- name: Bootstrap Ceph cluster
+  command: cephadm bootstrap ...
+  when: cephadm_do_bootstrap
+  changed_when: true    # Acceptable si when: empeche la re-execution
+```
+
+`changed_when: true` peut mentir au moteur de convergence dans ce cass si la condition est vrai mais que la command n’a rien modifié ou a échoué., Les opérations ponctuelles peuvent être acceptées si elles sont gérées de manière idempotente (garde + preuve d’état) ; `changed_when: true` reste un dernier recours et doit être justifié.
+
 ***
 ### Idempotecy: Action vers Etat
 ***
