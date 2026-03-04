@@ -23,7 +23,7 @@
 | [1] | [Ansible Vault](#Ansible-Vault): | Le projet ne comporte pas de secret, mais il est important de sensibiliser les utilisateurs et les rédacteur de playbook aux enjeux de protéger les mots de passes et secret via AnsibleVault |
 | [3] | [Porter des scripts](#Audit-Script) | Auditer les scripts déployés par ansible. Le projet contient des scripts qui sont souvent cachés dans la structure d'un role. Les scripts ainsi déployé doivent resté minimaliste et ne pas introduire de logique trop complexe (voir email sécurité snmp sur mailing list seapath|
 | [3] | [Utilisateur par service](#Utilisateur-par-service) | S'assurer que les services déployés, particulièrement ceux qui exécute des scripts ou de la logique customisée, s'execute avec des permissions limitées et un utilisateur dédié |
-| | [Avertissement sur l'utilisation des commandes](#Avertissement_sur_l'utilisation_des_commandes) | Bien lire les recommandations de la documentation des commandes ansible avant de manipulé les paramètre et changer le comportement par défaut |
+| | [Avertissement Ansible](#Parametres_commandes) | Bien lire les recommandations de la documentation des commandes ansible avant de manipulé les paramètre et changer le comportement par défaut |
 
 
 
@@ -245,7 +245,7 @@ Envisager d'ajouter une section d'information dans le README ou dans la document
 
 ***
 
-### Avertissement sur l'utilisation des commandes.
+### Parametres commandes
 Les commandes ansible peuvent être paramétrés. Il est recommandé de bien lire la documentation lorsque des paramètres sont changés de leur valeur par défaut.  Un role ne connait pas forcément sont contextes d'exécution (nombre d'hote, stratégie de concurence, execution serie/parrallele ...), les paramètres par défaut sont pensé pour s'exécutrer de manière fiable. 
 
 Exemple. La command `fetch` de ansible permet de récupérer des données depuis différent hotes. Par defaut les variables provenant de différent hotes avec de même nom sont protégés par le fait que ansible ajoute une structure de fichier `/path/to/file `
