@@ -515,6 +515,28 @@ L’objectif est d’ajouter des tâches de vérification d’état avant ou apr
 ### 
 ***
 ### Tags
+Il est recommandé d’utiliser des tags dans les rôles Ansible afin d’améliorer la flexibilité d’exécution des playbooks et de faciliter les opérations en environnement de production.
+
+Chaque rôle devrait au minimum être associé à un tag portant son nom. Cela permet de cibler ou d’exclure facilement un rôle lors de l’exécution d’un playbook, par exemple :
+```bash
+ansible-playbook site.yml --tags logging
+ansible-playbook site.yml --skip-tags network
+```
+Cette pratique rend les playbooks plus modulaires et opérables, notamment pour :
+- exécuter uniquement une partie de la configuration
+- isoler un rôle lors d’un diagnostic ou d’un correctif (fonctionne avec --check)
+- éviter certaines opérations dans un contexte particulier
+
+Il est également utile d’introduire des tags fonctionnels pour qualifier certains comportements spécifiques, par exemple :
+- `not_idempotent` : pour identifier des tâches ou rôles qui ne sont pas strictement idempotents
+- `dangerous` : pour les opérations sensibles ou potentiellement destructives
+- `raw_cmd` : pour les executions de commands ou de shell.
+
+Ces tags permettent aux opérateurs de désactiver facilement certaines catégories d’actions, par exemple :
+```
+ansible-playbook site.yml --skip-tags raw_cmd --check
+```
+
 
 ***
 ### test script
