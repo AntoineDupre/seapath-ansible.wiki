@@ -300,7 +300,8 @@ Les scripts complexes doivent avoir des tests unitaires afin de garantir le bon 
   | 10 | `backup_restore/files/scripts/backup_du.py` | 75 | `rbd du` output parsing, unit conversion, dict accumulation |
   | 11 | `ptp_status_vsock/files/ptp_vsock.py` | 50 | VSOCK threaded server, message routing, retry loop |
 
-** Risk: command injection **
+**Risk: command injection**
+
 Voir mailing list SEAPATH
 
 - Supprimer les pattern `supbprocess.checkout_output(cmd, shell=True ...)`
